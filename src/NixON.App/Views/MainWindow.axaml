@@ -1,102 +1,211 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="NixON.Views.MainWindow"
-        Width="1280" Height="820" MinWidth="980" MinHeight="640"
-        Title="NixON PC Command Center"
+        Width="1360" Height="860" MinWidth="1040" MinHeight="680"
+        Title="NixON — Everything. Under One Control."
         Icon="/Assets/nixon.ico"
-        WindowStartupLocation="CenterScreen">
-  <Grid ColumnDefinitions="248,*" RowDefinitions="*">
-    <Border Grid.Column="0" Background="#101017" BorderBrush="#24232F" BorderThickness="0,0,1,0" Padding="18">
-      <DockPanel>
-        <StackPanel DockPanel.Dock="Top" Spacing="5">
-          <TextBlock Text="NixON" FontSize="30" FontWeight="Bold" Foreground="#B58CFF" />
-          <TextBlock Text="PC COMMAND CENTER" FontSize="10" Foreground="#888395" />
-          <TextBlock Text="EVERYTHING. UNDER ONE CONTROL." FontSize="8" Foreground="#6F687E" Margin="0,4,0,0"/>
-          <Border Height="1" Background="#292735" Margin="0,18,0,14"/>
+        WindowStartupLocation="CenterScreen"
+        Background="#09090F">
+  <Grid ColumnDefinitions="76,*" RowDefinitions="*">
+    <!-- Hover-expand navigation rail. The expanded panel overlays the content edge. -->
+    <Border x:Name="SidebarPanel" Grid.Column="0" Width="{Binding SidebarWidth}"
+            HorizontalAlignment="Left" Background="#101019"
+            BorderBrush="#282436" BorderThickness="0,0,1,0"
+            Padding="0" ZIndex="10"
+            PointerEntered="OnSidebarPointerEntered"
+            PointerExited="OnSidebarPointerExited"
+            Classes="sidebar-panel">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Grid.Row="0" Margin="17,22,17,18" Spacing="8">
+          <Grid ColumnDefinitions="42,*" Height="42">
+            <Border Width="40" Height="40" CornerRadius="13" Background="#261A3B"
+                    BorderBrush="#7652A9" BorderThickness="1">
+              <TextBlock Text="N" FontSize="25" FontWeight="Black" Foreground="#C5A4FF"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel Grid.Column="1" IsVisible="{Binding SidebarExpanded}" VerticalAlignment="Center" Margin="12,0,0,0" Spacing="1">
+              <TextBlock Text="NixON" FontSize="22" FontWeight="Bold" Foreground="#F5F0FF"/>
+              <TextBlock Text="COMMAND CENTER" FontSize="9" Foreground="#9288A5"/>
+            </StackPanel>
+          </Grid>
+          <TextBlock Text="•••" FontSize="20" Foreground="#A987E8"
+                     HorizontalAlignment="Center" IsVisible="{Binding !SidebarExpanded}" Margin="0,8,0,2"/>
+          <TextBlock Text="EVERYTHING. UNDER ONE CONTROL." FontSize="8" Foreground="#706982"
+                     IsVisible="{Binding SidebarExpanded}" Margin="2,3,0,0"/>
+          <Border Height="1" Background="#292538" Margin="0,10,0,2"/>
         </StackPanel>
-        <StackPanel Spacing="5">
-          <ItemsControl ItemsSource="{Binding NavigationItems}">
-            <ItemsControl.ItemTemplate>
-              <DataTemplate>
-                <Button Content="{Binding}" HorizontalContentAlignment="Left" Margin="0,2"
-                        Padding="13,10" CornerRadius="9"
-                        Background="#191822" Foreground="#DCD8E7" BorderThickness="0"
-                        Command="{Binding $parent[Window].DataContext.NavigateCommand, Mode=OneWay}"
-                        CommandParameter="{Binding}" />
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="11,2,11,12" Spacing="6">
+            <Border Width="34" Height="34" CornerRadius="11" Background="#251A39"
+                    HorizontalAlignment="Center" IsVisible="{Binding !SidebarExpanded}">
+              <TextBlock Text="···" FontSize="17" Foreground="#C5A4FF"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ItemsControl ItemsSource="{Binding NavigationItems}" IsVisible="{Binding SidebarExpanded}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Button Content="{Binding}" HorizontalContentAlignment="Left"
+                          Margin="0,2" Padding="14,11" CornerRadius="10"
+                          Background="#171620" Foreground="#C8C2D5"
+                          BorderThickness="0" FontSize="12"
+                          Command="{Binding $parent[Window].DataContext.NavigateCommand, Mode=OneWay}"
+                          CommandParameter="{Binding}" Classes="nav-button"/>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="HOVER TO EXPAND" FontSize="7" Foreground="#6F687E"
+                       TextAlignment="Center" IsVisible="{Binding !SidebarExpanded}" Margin="0,8,0,0"/>
+          </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Margin="14,12,14,18" Spacing="5">
+          <Border Height="1" Background="#292538" Margin="0,0,0,8"/>
+          <TextBlock Text="BUILT FOR PERFORMANCE" FontSize="8" Foreground="#777085"
+                     IsVisible="{Binding SidebarExpanded}"/>
+          <TextBlock Text="v0.0.1" FontSize="10" Foreground="#B995FF"
+                     HorizontalAlignment="Center"/>
+          <TextBlock Text="FOUNDATION BUILD" FontSize="8" Foreground="#716A80"
+                     IsVisible="{Binding SidebarExpanded}"/>
         </StackPanel>
-        <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,18,0,0">
-          <TextBlock Text="BUILT FOR PERFORMANCE" FontSize="9" Foreground="#716B7E"/>
-          <TextBlock Text="v0.0.1 · FOUNDATION" FontSize="10" Foreground="#A78BFA"/>
-        </StackPanel>
-      </DockPanel>
+      </Grid>
     </Border>
 
-    <ScrollViewer Grid.Column="1">
-      <StackPanel Margin="34" Spacing="22">
-        <StackPanel Spacing="6">
-          <TextBlock Text="{Binding SelectedPage}" FontSize="30" FontWeight="SemiBold"/>
-          <TextBlock Text="{Binding PageSubtitle}" Foreground="#9B96A8" FontSize="14"/>
-        </StackPanel>
-
-        <Border IsVisible="{Binding IsOverview}" Background="#171620" CornerRadius="16" Padding="24" BorderBrush="#302B3D" BorderThickness="1" Classes="interactive-card">
-          <StackPanel Spacing="10">
-            <TextBlock Text="NIXON / COMMAND DECK" Foreground="#B58CFF" FontSize="11"/>
-            <TextBlock Text="Everything. Under One Control." FontSize="25" FontWeight="SemiBold"/>
-            <TextBlock Text="A new home for your PC. Explore system intelligence, tools, security, and control through one evolving command center." Foreground="#A7A2B2" TextWrapping="Wrap"/>
-            <TextBlock Text="{Binding StatusMessage}" Foreground="#8F89A0" FontSize="12"/>
+    <!-- Main command deck -->
+    <Grid Grid.Column="1" RowDefinitions="Auto,*">
+      <Border Grid.Row="0" Background="#0D0D14" BorderBrush="#242130"
+              BorderThickness="0,0,0,1" Padding="28,18">
+        <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+          <StackPanel Spacing="3">
+            <TextBlock Text="{Binding SelectedPage}" FontSize="25" FontWeight="SemiBold"
+                       Foreground="#F4F0FA"/>
+            <TextBlock Text="{Binding PageSubtitle}" FontSize="12" Foreground="#938CA2"/>
           </StackPanel>
-        </Border>
-
-        <Grid IsVisible="{Binding IsOverview}" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14">
-          <Border Grid.Row="0" Grid.Column="0" Background="#171620" CornerRadius="14" Padding="20" BorderBrush="#292637" BorderThickness="1" Classes="interactive-card">
-            <StackPanel Spacing="8">
-              <TextBlock Text="DEVICE" Foreground="#A78BFA" FontSize="11"/>
-              <TextBlock Text="{Binding HostName}" FontSize="19" FontWeight="SemiBold"/>
-              <TextBlock Text="{Binding WindowsVersion}" Foreground="#9B96A8" TextWrapping="Wrap"/>
-              <TextBlock Text="LOCAL DEVICE PROFILE" Foreground="#716B7E" FontSize="9"/>
-            </StackPanel>
-          </Border>
-          <Border Grid.Row="0" Grid.Column="1" Background="#171620" CornerRadius="14" Padding="20" BorderBrush="#292637" BorderThickness="1" Classes="interactive-card">
-            <StackPanel Spacing="8">
-              <TextBlock Text="PROCESSOR" Foreground="#A78BFA" FontSize="11"/>
-              <TextBlock Text="{Binding ProcessorName}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
-              <TextBlock Text="Live telemetry integration is planned." Foreground="#9B96A8" FontSize="12"/>
-              <TextBlock Text="HARDWARE INTELLIGENCE" Foreground="#716B7E" FontSize="9"/>
-            </StackPanel>
-          </Border>
-          <Border Grid.Row="1" Grid.Column="0" Background="#171620" CornerRadius="14" Padding="20" BorderBrush="#292637" BorderThickness="1" Classes="interactive-card">
-            <StackPanel Spacing="8">
-              <TextBlock Text="MEMORY" Foreground="#A78BFA" FontSize="11"/>
-              <TextBlock Text="{Binding TotalMemory}" FontSize="19" FontWeight="SemiBold"/>
-              <TextBlock Text="Usage monitoring is planned." Foreground="#9B96A8" FontSize="12"/>
-              <TextBlock Text="SYSTEM RESOURCES" Foreground="#716B7E" FontSize="9"/>
-            </StackPanel>
-          </Border>
-          <Border Grid.Row="1" Grid.Column="1" Background="#171620" CornerRadius="14" Padding="20" BorderBrush="#292637" BorderThickness="1" Classes="interactive-card">
-            <StackPanel Spacing="8">
-              <TextBlock Text="RELEASE" Foreground="#A78BFA" FontSize="11"/>
-              <TextBlock Text="{Binding AppVersion}" FontSize="19" FontWeight="SemiBold"/>
-              <TextBlock Text="Foundation milestone" Foreground="#9B96A8" FontSize="12"/>
-              <TextBlock Text="BUILD CHANNEL · WINDOWS X64" Foreground="#716B7E" FontSize="9"/>
+          <Border Grid.Column="1" CornerRadius="18" Background="#171521"
+                  BorderBrush="#342A48" BorderThickness="1" Padding="13,8">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Ellipse Width="7" Height="7" Fill="#9B79E8" VerticalAlignment="Center"/>
+              <TextBlock Text="LOCAL SESSION" FontSize="9" Foreground="#B9ADC9"/>
             </StackPanel>
           </Border>
         </Grid>
+      </Border>
 
-        <Border IsVisible="{Binding IsModulePage}" Background="#171620" CornerRadius="16" Padding="26" BorderBrush="#302B3D" BorderThickness="1" Classes="interactive-card">
-          <StackPanel Spacing="14">
-            <TextBlock Text="{Binding PageStatus}" Foreground="#B58CFF" FontSize="11" FontWeight="SemiBold"/>
-            <TextBlock Text="{Binding SelectedPage}" FontSize="23" FontWeight="SemiBold"/>
-            <TextBlock Text="{Binding PageDescription}" Foreground="#B8B3C2" FontSize="14" TextWrapping="Wrap"/>
-            <Border Height="1" Background="#302B3D" Margin="0,4"/>
-            <TextBlock Text="This is a development-status screen, not a completed tool. No background action is being performed." Foreground="#858092" FontSize="12" TextWrapping="Wrap"/>
-          </StackPanel>
-        </Border>
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30" Spacing="20">
+          <Border IsVisible="{Binding IsOverview}" CornerRadius="20" Padding="28"
+                  Background="#171420" BorderBrush="#3B2D51" BorderThickness="1"
+                  Classes="hero-card">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="12" VerticalAlignment="Center">
+                <Border Background="#2A1D3D" CornerRadius="12" Padding="10,5"
+                        HorizontalAlignment="Left">
+                  <TextBlock Text="NIXON  /  COMMAND DECK" FontSize="9"
+                             Foreground="#C4A4FF" FontWeight="SemiBold"/>
+                </Border>
+                <TextBlock Text="Your PC. Your rules." FontSize="34" FontWeight="Bold"
+                           Foreground="#F5F0FF"/>
+                <TextBlock Text="Everything. Under One Control." FontSize="15"
+                           Foreground="#B79BDE"/>
+                <TextBlock Text="A smarter, more expressive home for your entire PC experience."
+                           FontSize="12" Foreground="#A7A0B4" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding StatusMessage}" FontSize="10" Foreground="#827B91"/>
+              </StackPanel>
+              <Border Grid.Column="1" Width="116" Height="116" CornerRadius="28"
+                      Background="#251A39" BorderBrush="#7652A9" BorderThickness="1"
+                      VerticalAlignment="Center" Classes="brand-orb">
+                <TextBlock Text="N" FontSize="76" FontWeight="Black" Foreground="#C3A0FF"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+            </Grid>
+          </Border>
 
-        <TextBlock Text="NixON v0.0.1 is the foundation release. Modules will become functional in later verified updates." Foreground="#777283" FontSize="12" TextWrapping="Wrap"/>
-      </StackPanel>
-    </ScrollViewer>
+          <Grid IsVisible="{Binding IsOverview}" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
+                ColumnSpacing="16" RowSpacing="16">
+            <Border Grid.Row="0" Grid.Column="0" CornerRadius="16" Padding="21"
+                    Background="#15141D" BorderBrush="#30283E" BorderThickness="1" Classes="info-card">
+              <StackPanel Spacing="9">
+                <TextBlock Text="01  /  DEVICE" Foreground="#B99AFF" FontSize="10"/>
+                <TextBlock Text="{Binding HostName}" FontSize="20" FontWeight="SemiBold" Foreground="#F1ECF8"/>
+                <TextBlock Text="{Binding WindowsVersion}" Foreground="#A49DB0" FontSize="11" TextWrapping="Wrap"/>
+                <TextBlock Text="LOCAL DEVICE PROFILE" Foreground="#716A7D" FontSize="8"/>
+              </StackPanel>
+            </Border>
+            <Border Grid.Row="0" Grid.Column="1" CornerRadius="16" Padding="21"
+                    Background="#15141D" BorderBrush="#30283E" BorderThickness="1" Classes="info-card">
+              <StackPanel Spacing="9">
+                <TextBlock Text="02  /  PROCESSOR" Foreground="#B99AFF" FontSize="10"/>
+                <TextBlock Text="{Binding ProcessorName}" FontSize="16" FontWeight="SemiBold"
+                           Foreground="#F1ECF8" TextWrapping="Wrap"/>
+                <TextBlock Text="Live telemetry integration is planned." Foreground="#A49DB0" FontSize="11"/>
+                <TextBlock Text="HARDWARE INTELLIGENCE" Foreground="#716A7D" FontSize="8"/>
+              </StackPanel>
+            </Border>
+            <Border Grid.Row="1" Grid.Column="0" CornerRadius="16" Padding="21"
+                    Background="#15141D" BorderBrush="#30283E" BorderThickness="1" Classes="info-card">
+              <StackPanel Spacing="9">
+                <TextBlock Text="03  /  MEMORY" Foreground="#B99AFF" FontSize="10"/>
+                <TextBlock Text="{Binding TotalMemory}" FontSize="20" FontWeight="SemiBold" Foreground="#F1ECF8"/>
+                <TextBlock Text="Usage monitoring is planned." Foreground="#A49DB0" FontSize="11"/>
+                <TextBlock Text="SYSTEM RESOURCES" Foreground="#716A7D" FontSize="8"/>
+              </StackPanel>
+            </Border>
+            <Border Grid.Row="1" Grid.Column="1" CornerRadius="16" Padding="21"
+                    Background="#15141D" BorderBrush="#30283E" BorderThickness="1" Classes="info-card">
+              <StackPanel Spacing="9">
+                <TextBlock Text="04  /  RELEASE" Foreground="#B99AFF" FontSize="10"/>
+                <TextBlock Text="{Binding AppVersion}" FontSize="20" FontWeight="SemiBold" Foreground="#F1ECF8"/>
+                <TextBlock Text="Foundation milestone" Foreground="#A49DB0" FontSize="11"/>
+                <TextBlock Text="WINDOWS X64" Foreground="#716A7D" FontSize="8"/>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <Border IsVisible="{Binding IsModulePage}" CornerRadius="18" Padding="28"
+                  Background="#15141D" BorderBrush="#382C4A" BorderThickness="1" Classes="info-card">
+            <StackPanel Spacing="14">
+              <Border Background="#2A1D3D" CornerRadius="10" Padding="10,5" HorizontalAlignment="Left">
+                <TextBlock Text="{Binding PageStatus}" Foreground="#C4A4FF" FontSize="9"/>
+              </Border>
+              <TextBlock Text="{Binding SelectedPage}" FontSize="26" FontWeight="SemiBold" Foreground="#F4EFFB"/>
+              <TextBlock Text="{Binding PageDescription}" Foreground="#B5AEC0" FontSize="13" TextWrapping="Wrap"/>
+              <Border Height="1" Background="#332A40"/>
+              <TextBlock Text="This is a development-status screen, not a completed tool. No background action is being performed."
+                         Foreground="#827B90" FontSize="11" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Border>
+
+          <TextBlock Text="NixON v0.0.1 · FOUNDATION BUILD" Foreground="#716A7D"
+                     FontSize="9" HorizontalAlignment="Right"/>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <!-- Three-second branded opening sequence -->
+    <Border x:Name="SplashOverlay" Grid.ColumnSpan="2" ZIndex="100"
+            Background="#08070D" Opacity="1" Classes="splash-overlay">
+      <Grid RowDefinitions="*,Auto,*">
+        <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="15">
+          <Border Width="104" Height="104" CornerRadius="30" Background="#251A39"
+                  BorderBrush="#986DE0" BorderThickness="1" Classes="splash-mark">
+            <TextBlock Text="N" FontSize="72" FontWeight="Black" Foreground="#D0B5FF"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <TextBlock Text="NixON" FontSize="38" FontWeight="Bold" Foreground="#F5F0FF"
+                     HorizontalAlignment="Center"/>
+          <TextBlock Text="EVERYTHING. UNDER ONE CONTROL." FontSize="10"
+                     Foreground="#B99AFF" HorizontalAlignment="Center"/>
+          <Border Width="150" Height="2" Background="#292039" CornerRadius="2" Margin="0,8,0,0">
+            <Border Width="50" HorizontalAlignment="Left" Background="#B58CFF"
+                    CornerRadius="2" Classes="splash-progress"/>
+          </Border>
+          <TextBlock Text="INITIALIZING YOUR COMMAND CENTER" FontSize="8"
+                     Foreground="#706981" HorizontalAlignment="Center"/>
+        </StackPanel>
+        <TextBlock Grid.Row="2" Text="v0.0.1  ·  WINDOWS" FontSize="9"
+                   Foreground="#716A7D" HorizontalAlignment="Center"
+                   VerticalAlignment="Center" Margin="0,0,0,28"/>
+      </Grid>
+    </Border>
   </Grid>
 </Window>
