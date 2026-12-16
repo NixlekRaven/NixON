@@ -2,11 +2,22 @@
 
 This roadmap describes intended work, not completed functionality. Every published release must use the next sequential version number.
 
+## Product experience standard
+
+NixON should feel like a premium, original desktop command center. The intended visual language is deep graphite, electric-violet light, crisp typography, layered surfaces, a distinctive angular NixON identity, fluid transitions, expressive but purposeful motion graphics, and refined micro-interactions. The interface should be cohesive across every module, not a collection of unrelated screens.
+
+Every function, setting, status, and option should provide the useful context available: what it does, why it exists, what data it reads or changes, its source and freshness, required permissions or dependencies, expected results, limitations, and potential risks. Actions should explain their effect before execution and report the actual result afterward. Unavailable data must be labelled unavailable, never guessed.
+
+Motion should be meaningful, performant, and accessible. Respect Windows reduced-motion preferences where practical; provide a calm mode in settings when animation controls are introduced. Never let decorative effects obscure information or delay essential actions.
+
 ## v0.0.x — Foundation
-- Premium application shell and navigation
+- Application shell, navigation, and command-deck layout
+- Distinctive NixON Windows executable and installer identity
+- Branded installer, Start Menu shortcuts, and tested uninstall path
 - Dashboard and basic system snapshot
+- Smooth interaction states and a scalable motion-design foundation
 - Settings, diagnostics, and application lifecycle
-- CI build validation and installer packaging
+- CI build validation, installer smoke tests, and uninstall verification
 
 ## Future module tracks
 1. System information and hardware telemetry
@@ -16,6 +27,7 @@ This roadmap describes intended work, not completed functionality. Every publish
 5. Application and startup management
 6. Local utility toolbox
 7. Accessibility, localization, and performance
+8. Rich module-specific visualizations, guided workflows, and contextual help
 
 ## Release policy
 - First release: v0.0.1
