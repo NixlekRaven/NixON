@@ -1,0 +1,13 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="NixON.App"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="Window">
+      <Setter Property="Background" Value="#0B0B10" />
+      <Setter Property="Foreground" Value="#F4F2FA" />
+      <Setter Property="FontFamily" Value="Inter" />
+    </Style>
+  </Application.Styles>
+</Application>
