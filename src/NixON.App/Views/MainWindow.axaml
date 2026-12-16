@@ -11,7 +11,7 @@
     <Border x:Name="SidebarPanel" Grid.Column="0" Width="{Binding SidebarWidth}"
             HorizontalAlignment="Left" Background="#101019"
             BorderBrush="#282436" BorderThickness="0,0,1,0"
-            Padding="0" Panel.ZIndex="10"
+            Padding="0" ZIndex="10"
             PointerEntered="OnSidebarPointerEntered"
             PointerExited="OnSidebarPointerExited"
             Classes="sidebar-panel">
