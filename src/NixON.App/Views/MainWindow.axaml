@@ -161,19 +161,56 @@
             </Border>
           </Grid>
 
-          <Border IsVisible="{Binding IsModulePage}" CornerRadius="18" Padding="28"
-                  Background="#15141D" BorderBrush="#382C4A" BorderThickness="1" Classes="info-card">
-            <StackPanel Spacing="14">
-              <Border Background="#2A1D3D" CornerRadius="10" Padding="10,5" HorizontalAlignment="Left">
-                <TextBlock Text="{Binding PageStatus}" Foreground="#C4A4FF" FontSize="9"/>
+          <StackPanel IsVisible="{Binding IsModulePage}" Spacing="16">
+            <Border CornerRadius="18" Padding="26"
+                    Background="#171420" BorderBrush="#49365F" BorderThickness="1" Classes="hero-card">
+              <StackPanel Spacing="12">
+                <Border Background="#2A1D3D" CornerRadius="10" Padding="10,5" HorizontalAlignment="Left">
+                  <TextBlock Text="{Binding PageStatus}" Foreground="#C4A4FF" FontSize="9"/>
+                </Border>
+                <TextBlock Text="{Binding SelectedPage}" FontSize="28" FontWeight="SemiBold" Foreground="#F4EFFB"/>
+                <TextBlock Text="{Binding PageSubtitle}" Foreground="#B99AFF" FontSize="13"/>
+                <TextBlock Text="{Binding PageDescription}" Foreground="#B5AEC0" FontSize="12"
+                           TextWrapping="Wrap" MaxWidth="900"/>
+                <TextBlock Text="This page is a transparent module overview. The tool itself is not active in this build."
+                           Foreground="#827B90" FontSize="10" TextWrapping="Wrap"/>
+              </StackPanel>
+            </Border>
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+              <Border Grid.Row="0" Grid.Column="0" CornerRadius="14" Padding="19"
+                      Background="#15141D" BorderBrush="#30283E" BorderThickness="1" Classes="info-card">
+                <StackPanel Spacing="9">
+                  <TextBlock Text="01  /  PURPOSE" Foreground="#B99AFF" FontSize="9"/>
+                  <TextBlock Text="{Binding PagePurpose}" Foreground="#E9E3F2" FontSize="12"
+                             TextWrapping="Wrap"/>
+                </StackPanel>
               </Border>
-              <TextBlock Text="{Binding SelectedPage}" FontSize="26" FontWeight="SemiBold" Foreground="#F4EFFB"/>
-              <TextBlock Text="{Binding PageDescription}" Foreground="#B5AEC0" FontSize="13" TextWrapping="Wrap"/>
-              <Border Height="1" Background="#332A40"/>
-              <TextBlock Text="This is a development-status screen, not a completed tool. No background action is being performed."
-                         Foreground="#827B90" FontSize="11" TextWrapping="Wrap"/>
-            </StackPanel>
-          </Border>
+              <Border Grid.Row="0" Grid.Column="1" CornerRadius="14" Padding="19"
+                      Background="#15141D" BorderBrush="#30283E" BorderThickness="1" Classes="info-card">
+                <StackPanel Spacing="9">
+                  <TextBlock Text="02  /  DATA SOURCES" Foreground="#B99AFF" FontSize="9"/>
+                  <TextBlock Text="{Binding PageDataSource}" Foreground="#C1BACD" FontSize="11"
+                             TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+              <Border Grid.Row="1" Grid.Column="0" CornerRadius="14" Padding="19"
+                      Background="#15141D" BorderBrush="#30283E" BorderThickness="1" Classes="info-card">
+                <StackPanel Spacing="9">
+                  <TextBlock Text="03  /  REQUIREMENTS" Foreground="#B99AFF" FontSize="9"/>
+                  <TextBlock Text="{Binding PageRequirements}" Foreground="#C1BACD" FontSize="11"
+                             TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+              <Border Grid.Row="1" Grid.Column="1" CornerRadius="14" Padding="19"
+                      Background="#15141D" BorderBrush="#30283E" BorderThickness="1" Classes="info-card">
+                <StackPanel Spacing="9">
+                  <TextBlock Text="04  /  SAFETY &amp; LIMITS" Foreground="#B99AFF" FontSize="9"/>
+                  <TextBlock Text="{Binding PageSafety}" Foreground="#C1BACD" FontSize="11"
+                             TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </StackPanel>
 
           <TextBlock Text="LOCAL DATA · NO ACCOUNT REQUIRED" Foreground="#716A7D"
                      FontSize="9" HorizontalAlignment="Right"/>
