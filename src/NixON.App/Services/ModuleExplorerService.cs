@@ -236,12 +236,16 @@ public sealed class ModuleExplorerService
 
     private static IReadOnlyList<ModuleEntry> ProcessManager()
     {
-        return Process.GetProcesses().Select(process =>
+        var entries = new List<ModuleEntry>();
+        foreach (var process in Process.GetProcesses())
         {
-            try { return new ModuleEntry(process.ProcessName, $"{process.WorkingSet64 / 1048576d:0} MB", $"PID {process.Id} · memory working set · read-only"); }
-            catch { return null; }
-            finally { process.Dispose(); }
-        }).Where(x => x is not null).OrderByDescending(x => ParseMemory(x!.Value)).Take(30).Cast<ModuleEntry>().ToArray();
+            using (process)
+            {
+                try { entries.Add(new(process.ProcessName, $"{process.WorkingSet64 / 1048576d:0} MB", $"PID {process.Id} · memory working set · read-only")); }
+                catch { }
+            }
+        }
+        return entries.OrderByDescending(x => ParseMemory(x.Value)).Take(30).ToArray();
     }
 
     private static double ParseMemory(string value)
