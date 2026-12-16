@@ -88,6 +88,6 @@ jobs:
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: NixON-v0.0.1-win-x64-installer
+          name: NixON-v0.1.0-win-x64-installer
           path: installer/output/*.exe
           if-no-files-found: error
