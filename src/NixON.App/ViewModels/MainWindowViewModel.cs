@@ -14,6 +14,8 @@ public partial class MainWindowViewModel : ObservableObject
     [ObservableProperty] private string _pageDescription = "Your local PC overview is available. Choose a module from the sidebar to see its current development status.";
     [ObservableProperty] private bool _isOverview = true;
     [ObservableProperty] private bool _isModulePage;
+    [ObservableProperty] private bool _sidebarExpanded;
+    [ObservableProperty] private double _sidebarWidth = 76;
     [ObservableProperty] private string _hostName = Environment.MachineName;
     [ObservableProperty] private string _operatingSystem = Environment.OSVersion.VersionString;
     [ObservableProperty] private string _appVersion = "0.0.1";
@@ -30,6 +32,12 @@ public partial class MainWindowViewModel : ObservableObject
     public string ProcessorName => _system.GetProcessorName();
     public string TotalMemory => _system.GetPhysicalMemorySummary();
     public string WindowsVersion => _system.GetWindowsVersion();
+
+    public void SetSidebarExpanded(bool expanded)
+    {
+        SidebarExpanded = expanded;
+        SidebarWidth = expanded ? 258 : 76;
+    }
 
     [RelayCommand]
     private void Navigate(string? page)
