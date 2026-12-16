@@ -9,7 +9,7 @@
       <DockPanel>
         <StackPanel DockPanel.Dock="Top" Spacing="5">
           <TextBlock Text="NixON" FontSize="30" FontWeight="Bold" Foreground="#B58CFF" />
-          <TextBlock Text="PC COMMAND CENTER" FontSize="10" CharacterSpacing="2" Foreground="#888395" />
+          <TextBlock Text="PC COMMAND CENTER" FontSize="10" Foreground="#888395" />
           <Border Height="1" Background="#292735" Margin="0,18,0,14"/>
         </StackPanel>
         <StackPanel Spacing="5">
@@ -18,7 +18,7 @@
               <DataTemplate>
                 <Button Content="{Binding}" HorizontalContentAlignment="Left" Margin="0,2"
                         Background="#191822" Foreground="#DCD8E7" BorderThickness="0"
-                        Command="{Binding $parent[Window].DataContext.NavigateCommand}"
+                        Command="{Binding $parent[Window].DataContext.NavigateCommand, Mode=OneWay}"
                         CommandParameter="{Binding}" />
               </DataTemplate>
             </ItemsControl.ItemTemplate>
