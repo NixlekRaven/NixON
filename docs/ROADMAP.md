@@ -11,6 +11,10 @@ Every function, setting, status, and option should provide the useful context av
 Motion should be meaningful, performant, and accessible. Respect Windows reduced-motion preferences where practical; provide a calm mode in settings when animation controls are introduced. Never let decorative effects obscure information or delay essential actions.
 
 ## v0.0.x — Foundation
+- Three-second animated brand intro and opening sequence
+- Compact hover-expanding left navigation rail with version at the bottom
+- Complete cohesive redesign of dashboard, buttons, panels, page surfaces, and interactions
+- Motion-design system for page transitions, hover feedback, and state changes
 - Application shell, navigation, and command-deck layout
 - Distinctive NixON Windows executable and installer identity
 - Branded installer, Start Menu shortcuts, and tested uninstall path
