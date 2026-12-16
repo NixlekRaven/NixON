@@ -9,5 +9,21 @@
       <Setter Property="Foreground" Value="#F4F2FA" />
       <Setter Property="FontFamily" Value="Inter" />
     </Style>
+    <Style Selector="Button">
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="Background" Duration="0:0:0.18" />
+          <DoubleTransition Property="Opacity" Duration="0:0:0.18" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Button:pointerover">
+      <Setter Property="Background" Value="#302342" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button:pressed">
+      <Setter Property="Background" Value="#49306C" />
+      <Setter Property="Opacity" Value="0.86" />
+    </Style>
   </Application.Styles>
 </Application>
