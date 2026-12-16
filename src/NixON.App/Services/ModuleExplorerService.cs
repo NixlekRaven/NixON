@@ -198,13 +198,13 @@ public sealed class ModuleExplorerService
     private static IReadOnlyList<ModuleEntry> ApplicationManager()
     {
         var apps = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var hive in new[] { Registry.CurrentUser, Registry.LocalMachine })
+        foreach (var hive in new[] { RegistryHive.CurrentUser, RegistryHive.LocalMachine })
         {
             foreach (var view in new[] { RegistryView.Registry64, RegistryView.Registry32 })
             {
                 try
                 {
-                    using var baseKey = RegistryKey.OpenBaseKey(hive.Name == Registry.CurrentUser.Name ? RegistryHive.CurrentUser : RegistryHive.LocalMachine, view);
+                    using var baseKey = RegistryKey.OpenBaseKey(hive, view);
                     using var uninstall = baseKey.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall");
                     if (uninstall is null) continue;
                     foreach (var subName in uninstall.GetSubKeyNames())
