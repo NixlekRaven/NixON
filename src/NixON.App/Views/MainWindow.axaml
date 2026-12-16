@@ -153,10 +153,10 @@
             <Border Grid.Row="1" Grid.Column="1" CornerRadius="16" Padding="21"
                     Background="#15141D" BorderBrush="#30283E" BorderThickness="1" Classes="info-card">
               <StackPanel Spacing="9">
-                <TextBlock Text="04  /  RELEASE" Foreground="#B99AFF" FontSize="10"/>
-                <TextBlock Text="{Binding AppVersion}" FontSize="20" FontWeight="SemiBold" Foreground="#F1ECF8"/>
+                <TextBlock Text="04  /  BUILD STATUS" Foreground="#B99AFF" FontSize="10"/>
+                <TextBlock Text="FOUNDATION" FontSize="20" FontWeight="SemiBold" Foreground="#F1ECF8"/>
                 <TextBlock Text="Foundation milestone" Foreground="#A49DB0" FontSize="11"/>
-                <TextBlock Text="WINDOWS X64" Foreground="#716A7D" FontSize="8"/>
+                <TextBlock Text="EARLY DEVELOPMENT" Foreground="#716A7D" FontSize="8"/>
               </StackPanel>
             </Border>
           </Grid>
@@ -175,7 +175,7 @@
             </StackPanel>
           </Border>
 
-          <TextBlock Text="NixON v0.0.1 · FOUNDATION BUILD" Foreground="#716A7D"
+          <TextBlock Text="LOCAL DATA · NO ACCOUNT REQUIRED" Foreground="#716A7D"
                      FontSize="9" HorizontalAlignment="Right"/>
         </StackPanel>
       </ScrollViewer>
