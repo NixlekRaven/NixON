@@ -2,7 +2,7 @@
 
 All notable changes to NixON are documented here.
 
-## [0.0.1] - Unreleased
+## [0.1.0] - In development\n\n### Added\n- Local read-only data snapshots for system information, hardware counters, files, security registration, network adapters, launchers, installed applications, storage, processes, and Windows tools.\n- Module refresh and contextual Windows utility actions.\n- Explicit source, permission, and safety notes on module pages.\n\n### Safety\n- No automatic file deletion, process termination, Defender changes, or network configuration changes.\n- Unsupported temperatures and fan readings are reported as unavailable.\n\n## [0.0.1] - Foundation
 
 ### Added
 - Initial Windows desktop application foundation using Avalonia UI.
