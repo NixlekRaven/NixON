@@ -5,19 +5,39 @@
   <Application.Styles>
     <FluentTheme />
     <Style Selector="Window">
-      <Setter Property="Background" Value="#0B0B10" />
-      <Setter Property="Foreground" Value="#F4F2FA" />
+      <Setter Property="Background" Value="#09090F" />
+      <Setter Property="Foreground" Value="#F4F0FA" />
       <Setter Property="FontFamily" Value="Inter" />
     </Style>
+
     <Style Selector="Button">
       <Setter Property="Transitions">
         <Transitions>
-          <BrushTransition Property="Background" Duration="0:0:0.18" />
-          <DoubleTransition Property="Opacity" Duration="0:0:0.18" />
+          <BrushTransition Property="Background" Duration="0:0:0.2" />
+          <BrushTransition Property="Foreground" Duration="0:0:0.2" />
+          <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
+          <DoubleTransition Property="FontSize" Duration="0:0:0.16" />
         </Transitions>
       </Setter>
     </Style>
-    <Style Selector="Border.interactive-card">
+    <Style Selector="Button.nav-button:pointerover">
+      <Setter Property="Background" Value="#2A2039" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button.nav-button:pressed">
+      <Setter Property="Background" Value="#49306C" />
+      <Setter Property="Opacity" Value="0.82" />
+    </Style>
+
+    <Style Selector="Border.sidebar-panel">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Width" Duration="0:0:0.24" />
+          <BrushTransition Property="Background" Duration="0:0:0.24" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.info-card">
       <Setter Property="Transitions">
         <Transitions>
           <BrushTransition Property="Background" Duration="0:0:0.22" />
@@ -26,17 +46,43 @@
         </Transitions>
       </Setter>
     </Style>
-    <Style Selector="Border.interactive-card:pointerover">
-      <Setter Property="Background" Value="#1D1A29" />
-      <Setter Property="BorderBrush" Value="#7654A8" />
+    <Style Selector="Border.info-card:pointerover">
+      <Setter Property="Background" Value="#201A2B" />
+      <Setter Property="BorderBrush" Value="#8B64C4" />
     </Style>
-    <Style Selector="Button:pointerover">
-      <Setter Property="Background" Value="#302342" />
-      <Setter Property="Foreground" Value="#FFFFFF" />
+    <Style Selector="Border.hero-card">
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="Background" Duration="0:0:0.3" />
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.3" />
+        </Transitions>
+      </Setter>
     </Style>
-    <Style Selector="Button:pressed">
-      <Setter Property="Background" Value="#49306C" />
-      <Setter Property="Opacity" Value="0.86" />
+    <Style Selector="Border.hero-card:pointerover">
+      <Setter Property="Background" Value="#20182C" />
+      <Setter Property="BorderBrush" Value="#A27AE0" />
+    </Style>
+    <Style Selector="Grid.page-content">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.splash-overlay">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.4" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.splash-mark">
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.35" />
+          <DoubleTransition Property="Opacity" Duration="0:0:0.35" />
+        </Transitions>
+      </Setter>
     </Style>
   </Application.Styles>
 </Application>
