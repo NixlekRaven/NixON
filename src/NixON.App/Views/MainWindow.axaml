@@ -35,10 +35,10 @@
       <StackPanel Margin="34" Spacing="22">
         <StackPanel Spacing="6">
           <TextBlock Text="{Binding SelectedPage}" FontSize="30" FontWeight="SemiBold"/>
-          <TextBlock Text="Your PC, at a glance." Foreground="#9B96A8" FontSize="14"/>
+          <TextBlock Text="{Binding PageSubtitle}" Foreground="#9B96A8" FontSize="14"/>
         </StackPanel>
 
-        <Border Background="#171620" CornerRadius="16" Padding="24" BorderBrush="#302B3D" BorderThickness="1">
+        <Border IsVisible="{Binding IsOverview}" Background="#171620" CornerRadius="16" Padding="24" BorderBrush="#302B3D" BorderThickness="1">
           <StackPanel Spacing="10">
             <TextBlock Text="WELCOME TO NIXON" Foreground="#B58CFF" FontSize="11"/>
             <TextBlock Text="Everything. Under One Control." FontSize="25" FontWeight="SemiBold"/>
@@ -47,7 +47,7 @@
           </StackPanel>
         </Border>
 
-        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+        <Grid IsVisible="{Binding IsOverview}" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14">
           <Border Grid.Row="0" Grid.Column="0" Background="#171620" CornerRadius="14" Padding="20">
             <StackPanel Spacing="8">
               <TextBlock Text="DEVICE" Foreground="#A78BFA" FontSize="11"/>
@@ -77,7 +77,18 @@
             </StackPanel>
           </Border>
         </Grid>
-        <TextBlock Text="Modules are being developed in stages. Empty modules are not presented as completed features." Foreground="#777283" FontSize="12" TextWrapping="Wrap"/>
+
+        <Border IsVisible="{Binding !IsOverview}" Background="#171620" CornerRadius="16" Padding="26" BorderBrush="#302B3D" BorderThickness="1">
+          <StackPanel Spacing="14">
+            <TextBlock Text="{Binding PageStatus}" Foreground="#B58CFF" FontSize="11" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding SelectedPage}" FontSize="23" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding PageDescription}" Foreground="#B8B3C2" FontSize="14" TextWrapping="Wrap"/>
+            <Border Height="1" Background="#302B3D" Margin="0,4"/>
+            <TextBlock Text="This is a development-status screen, not a completed tool. No background action is being performed." Foreground="#858092" FontSize="12" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+
+        <TextBlock Text="NixON v0.0.1 is the foundation release. Modules will become functional in later verified updates." Foreground="#777283" FontSize="12" TextWrapping="Wrap"/>
       </StackPanel>
     </ScrollViewer>
   </Grid>
