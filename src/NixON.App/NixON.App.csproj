@@ -6,14 +6,18 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon Condition="Exists('Assets\nixon.ico')">Assets\nixon.ico</ApplicationIcon>
+    <ApplicationIcon Condition="Exists('Assets\\nixon.ico')">Assets\\nixon.ico</ApplicationIcon>
     <Version>0.1.0</Version>
     <AssemblyVersion>0.1.0.0</AssemblyVersion>
     <FileVersion>0.1.0.0</FileVersion>
     <RootNamespace>NixON</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <AvaloniaResource Include="Assets\**" />
+    <!-- Keep the MP4 out of Avalonia's embedded-resource pipeline; ship it as a real file. -->
+    <AvaloniaResource Include="Assets\\**" Exclude="Assets\\nixon-intro.mp4" />
+    <Content Include="Assets\\nixon-intro.mp4"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
     <PackageReference Include="Avalonia" Version="11.3.13" />
     <PackageReference Include="Avalonia.Desktop" Version="11.3.13" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.13" />
@@ -26,4 +30,10 @@
     <PackageReference Include="Serilog" Version="4.3.0" />
     <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
   </ItemGroup>
+
+  <!-- Fail CI if the installer publish payload ever omits the intro video. -->
+  <Target Name="VerifyIntroVideoPublished" AfterTargets="Publish">
+    <Error Condition="!Exists('$(PublishDir)Assets\\nixon-intro.mp4')"
+           Text="The NixON intro video is missing from the publish output: $(PublishDir)Assets\\nixon-intro.mp4" />
+  </Target>
 </Project>
