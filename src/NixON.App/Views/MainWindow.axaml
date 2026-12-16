@@ -1,4 +1,5 @@
 <Window xmlns="https://github.com/avaloniaui"
+        xmlns:vlc="using:LibVLCSharp.Avalonia"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="NixON.Views.MainWindow"
         Width="1360" Height="860" MinWidth="1040" MinHeight="680"
@@ -252,31 +253,36 @@
       </ScrollViewer>
     </Grid>
 
-    <!-- Three-second branded opening sequence -->
-    <Border x:Name="SplashOverlay" Grid.ColumnSpan="2" ZIndex="100"
-            Background="#08070D" Opacity="1" Classes="splash-overlay">
-      <Grid RowDefinitions="*,Auto,*">
-        <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="15">
-          <Border Width="104" Height="104" CornerRadius="30" Background="#251A39"
-                  BorderBrush="#986DE0" BorderThickness="1" Classes="splash-mark">
-            <TextBlock Text="N" FontSize="72" FontWeight="Black" Foreground="#D0B5FF"
-                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
-          </Border>
-          <TextBlock Text="NixON" FontSize="38" FontWeight="Bold" Foreground="#F5F0FF"
-                     HorizontalAlignment="Center"/>
-          <TextBlock Text="EVERYTHING. UNDER ONE CONTROL." FontSize="10"
-                     Foreground="#B99AFF" HorizontalAlignment="Center"/>
-          <Border Width="150" Height="2" Background="#292039" CornerRadius="2" Margin="0,8,0,0">
-            <Border x:Name="SplashProgress" Width="50" HorizontalAlignment="Left" Background="#B58CFF"
-                    CornerRadius="2" Classes="splash-progress"/>
-          </Border>
-          <TextBlock Text="INITIALIZING YOUR COMMAND CENTER" FontSize="8"
-                     Foreground="#706981" HorizontalAlignment="Center"/>
-        </StackPanel>
-        <TextBlock Grid.Row="2" Text="v0.1.0  ·  WINDOWS" FontSize="9"
-                   Foreground="#716A7D" HorizontalAlignment="Center"
-                   VerticalAlignment="Center" Margin="0,0,0,28"/>
-      </Grid>
-    </Border>
+    <!-- User-supplied 10-second intro. LibVLC renders into its native Avalonia host. -->
+    <Grid x:Name="SplashOverlay" Grid.ColumnSpan="2" ZIndex="100"
+          Background="#08070D" Opacity="1">
+      <vlc:VideoView x:Name="IntroVideoView"
+                     HorizontalAlignment="Stretch"
+                     VerticalAlignment="Stretch" />
+      <Border x:Name="SplashFallback" Background="#08070D" IsVisible="False">
+        <Grid RowDefinitions="*,Auto,*">
+          <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="15">
+            <Border Width="104" Height="104" CornerRadius="30" Background="#251A39"
+                    BorderBrush="#986DE0" BorderThickness="1" Classes="splash-mark">
+              <TextBlock Text="N" FontSize="72" FontWeight="Black" Foreground="#D0B5FF"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="NixON" FontSize="38" FontWeight="Bold" Foreground="#F5F0FF"
+                       HorizontalAlignment="Center"/>
+            <TextBlock Text="EVERYTHING. UNDER ONE CONTROL." FontSize="10"
+                       Foreground="#B99AFF" HorizontalAlignment="Center"/>
+            <Border Width="150" Height="2" Background="#292039" CornerRadius="2" Margin="0,8,0,0">
+              <Border x:Name="SplashProgress" Width="50" HorizontalAlignment="Left" Background="#B58CFF"
+                      CornerRadius="2" Classes="splash-progress"/>
+            </Border>
+            <TextBlock Text="INITIALIZING YOUR COMMAND CENTER" FontSize="8"
+                       Foreground="#706981" HorizontalAlignment="Center"/>
+          </StackPanel>
+          <TextBlock Grid.Row="2" Text="v0.1.0  ·  WINDOWS" FontSize="9"
+                     Foreground="#716A7D" HorizontalAlignment="Center"
+                     VerticalAlignment="Center" Margin="0,0,0,28"/>
+        </Grid>
+      </Border>
+    </Grid>
   </Grid>
 </Window>
