@@ -62,6 +62,8 @@ $writer = New-Object System.IO.BinaryWriter($icoStream)
 $writer.Write([byte]0); $writer.Write([byte]0)
 $writer.Write([byte]1); $writer.Write([byte]0)
 $writer.Write([byte]1); $writer.Write([byte]0)
+# ICONDIR entry: width, height, color count, reserved, planes, and bit depth.
+$writer.Write([byte]0); $writer.Write([byte]0)
 $writer.Write([byte]0); $writer.Write([byte]0)
 $writer.Write([byte]1); $writer.Write([byte]0)
 $writer.Write([byte]32); $writer.Write([byte]0)
