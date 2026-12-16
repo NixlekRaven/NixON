@@ -17,6 +17,19 @@
         </Transitions>
       </Setter>
     </Style>
+    <Style Selector="Border.interactive-card">
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="Background" Duration="0:0:0.22" />
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.22" />
+          <DoubleTransition Property="Opacity" Duration="0:0:0.22" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.interactive-card:pointerover">
+      <Setter Property="Background" Value="#1D1A29" />
+      <Setter Property="BorderBrush" Value="#7654A8" />
+    </Style>
     <Style Selector="Button:pointerover">
       <Setter Property="Background" Value="#302342" />
       <Setter Property="Foreground" Value="#FFFFFF" />
