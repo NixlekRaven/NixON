@@ -78,7 +78,7 @@
           </Border>
         </Grid>
 
-        <Border IsVisible="{Binding !IsOverview}" Background="#171620" CornerRadius="16" Padding="26" BorderBrush="#302B3D" BorderThickness="1">
+        <Border IsVisible="{Binding IsModulePage}" Background="#171620" CornerRadius="16" Padding="26" BorderBrush="#302B3D" BorderThickness="1">
           <StackPanel Spacing="14">
             <TextBlock Text="{Binding PageStatus}" Foreground="#B58CFF" FontSize="11" FontWeight="SemiBold"/>
             <TextBlock Text="{Binding SelectedPage}" FontSize="23" FontWeight="SemiBold"/>
