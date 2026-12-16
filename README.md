@@ -4,7 +4,7 @@
 
 NixON is a free, Windows-first desktop command center designed to bring everyday PC information and utilities into one cohesive application.
 
-> **Current development version: `0.0.1` — foundation phase.**
+> **Development target: `0.1.0` — first feature milestone.**
 >
 > This is an early development build. Features shown in the roadmap are planned, not claims about functionality already implemented.
 
@@ -31,9 +31,9 @@ Every module and setting should explain what it does, why it matters, the inform
 - Windows Add/Remove Programs registration and a dedicated Start Menu uninstaller shortcut are included.
 - Other operating systems are not supported in this initial phase.
 
-## v0.0.1 foundation
+## v0.1.0 feature milestone
 
-The first development milestone establishes the application shell, navigation, dashboard overview, basic local system information, and build/package automation. Advanced tools and live hardware readings will be integrated in later increments and will only display values actually reported by the host system.
+The v0.1.0 milestone expands the foundation with local read-only module snapshots, Windows system inventory, network configuration, storage information, process visibility, application registration inventory, and shortcuts to Windows utilities. Unsupported sensor data and unavailable Windows information are labelled clearly. Some destructive or privileged workflows remain intentionally disabled until separately tested.
 
 ## Planned modules
 
