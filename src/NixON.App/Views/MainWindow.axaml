@@ -63,7 +63,7 @@
           <Border Height="1" Background="#292538" Margin="0,0,0,8"/>
           <TextBlock Text="BUILT FOR PERFORMANCE" FontSize="8" Foreground="#777085"
                      IsVisible="{Binding SidebarExpanded}"/>
-          <TextBlock Text="v0.0.1" FontSize="10" Foreground="#B995FF"
+          <TextBlock Text="v0.1.0" FontSize="10" Foreground="#B995FF"
                      HorizontalAlignment="Center"/>
           <TextBlock Text="FOUNDATION BUILD" FontSize="8" Foreground="#716A80"
                      IsVisible="{Binding SidebarExpanded}"/>
@@ -162,54 +162,88 @@
           </Grid>
 
           <StackPanel IsVisible="{Binding IsModulePage}" Spacing="16">
-            <Border CornerRadius="18" Padding="26"
+            <Border CornerRadius="18" Padding="24"
                     Background="#171420" BorderBrush="#49365F" BorderThickness="1" Classes="hero-card">
-              <StackPanel Spacing="12">
-                <Border Background="#2A1D3D" CornerRadius="10" Padding="10,5" HorizontalAlignment="Left">
-                  <TextBlock Text="{Binding PageStatus}" Foreground="#C4A4FF" FontSize="9"/>
-                </Border>
+              <StackPanel Spacing="11">
+                <Grid ColumnDefinitions="*,Auto">
+                  <Border Background="#2A1D3D" CornerRadius="10" Padding="10,5" HorizontalAlignment="Left">
+                    <TextBlock Text="{Binding PageStatus}" Foreground="#C4A4FF" FontSize="9"/>
+                  </Border>
+                  <TextBlock Grid.Column="1" Text="{Binding LastUpdated}" Foreground="#827B90"
+                             FontSize="9" VerticalAlignment="Center"/>
+                </Grid>
                 <TextBlock Text="{Binding SelectedPage}" FontSize="28" FontWeight="SemiBold" Foreground="#F4EFFB"/>
                 <TextBlock Text="{Binding PageSubtitle}" Foreground="#B99AFF" FontSize="13"/>
                 <TextBlock Text="{Binding PageDescription}" Foreground="#B5AEC0" FontSize="12"
                            TextWrapping="Wrap" MaxWidth="900"/>
-                <TextBlock Text="This page is a transparent module overview. The tool itself is not active in this build."
-                           Foreground="#827B90" FontSize="10" TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,5,0,0">
+                  <Button Content="REFRESH DATA" Command="{Binding RefreshModuleCommand}"
+                          Background="#332348" Foreground="#E9DCFF" BorderBrush="#7652A9"
+                          BorderThickness="1" CornerRadius="9" Padding="15,9" FontSize="10"/>
+                  <Button Content="{Binding PageActionLabel}" Command="{Binding OpenModuleToolCommand}"
+                          Background="#211C2B" Foreground="#C7B5E8" BorderBrush="#40334F"
+                          BorderThickness="1" CornerRadius="9" Padding="15,9" FontSize="10"/>
+                </StackPanel>
               </StackPanel>
             </Border>
+
             <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14">
-              <Border Grid.Row="0" Grid.Column="0" CornerRadius="14" Padding="19"
+              <Border Grid.Row="0" Grid.Column="0" CornerRadius="14" Padding="18"
                       Background="#15141D" BorderBrush="#30283E" BorderThickness="1" Classes="info-card">
-                <StackPanel Spacing="9">
+                <StackPanel Spacing="8">
                   <TextBlock Text="01  /  PURPOSE" Foreground="#B99AFF" FontSize="9"/>
-                  <TextBlock Text="{Binding PagePurpose}" Foreground="#E9E3F2" FontSize="12"
-                             TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding PagePurpose}" Foreground="#E9E3F2" FontSize="11" TextWrapping="Wrap"/>
                 </StackPanel>
               </Border>
-              <Border Grid.Row="0" Grid.Column="1" CornerRadius="14" Padding="19"
+              <Border Grid.Row="0" Grid.Column="1" CornerRadius="14" Padding="18"
                       Background="#15141D" BorderBrush="#30283E" BorderThickness="1" Classes="info-card">
-                <StackPanel Spacing="9">
-                  <TextBlock Text="02  /  DATA SOURCES" Foreground="#B99AFF" FontSize="9"/>
-                  <TextBlock Text="{Binding PageDataSource}" Foreground="#C1BACD" FontSize="11"
-                             TextWrapping="Wrap"/>
+                <StackPanel Spacing="8">
+                  <TextBlock Text="02  /  DATA SOURCE" Foreground="#B99AFF" FontSize="9"/>
+                  <TextBlock Text="{Binding PageDataSource}" Foreground="#C1BACD" FontSize="10" TextWrapping="Wrap"/>
                 </StackPanel>
               </Border>
-              <Border Grid.Row="1" Grid.Column="0" CornerRadius="14" Padding="19"
+              <Border Grid.Row="1" Grid.Column="0" CornerRadius="14" Padding="18"
                       Background="#15141D" BorderBrush="#30283E" BorderThickness="1" Classes="info-card">
-                <StackPanel Spacing="9">
+                <StackPanel Spacing="8">
                   <TextBlock Text="03  /  REQUIREMENTS" Foreground="#B99AFF" FontSize="9"/>
-                  <TextBlock Text="{Binding PageRequirements}" Foreground="#C1BACD" FontSize="11"
-                             TextWrapping="Wrap"/>
+                  <TextBlock Text="{Binding PageRequirements}" Foreground="#C1BACD" FontSize="10" TextWrapping="Wrap"/>
                 </StackPanel>
               </Border>
-              <Border Grid.Row="1" Grid.Column="1" CornerRadius="14" Padding="19"
+              <Border Grid.Row="1" Grid.Column="1" CornerRadius="14" Padding="18"
                       Background="#15141D" BorderBrush="#30283E" BorderThickness="1" Classes="info-card">
-                <StackPanel Spacing="9">
-                  <TextBlock Text="04  /  SAFETY &amp; LIMITS" Foreground="#B99AFF" FontSize="9"/>
-                  <TextBlock Text="{Binding PageSafety}" Foreground="#C1BACD" FontSize="11"
-                             TextWrapping="Wrap"/>
+                <StackPanel Spacing="8">
+                  <TextBlock Text="04  /  SAFETY" Foreground="#B99AFF" FontSize="9"/>
+                  <TextBlock Text="{Binding PageSafety}" Foreground="#C1BACD" FontSize="10" TextWrapping="Wrap"/>
                 </StackPanel>
               </Border>
             </Grid>
+
+            <StackPanel Spacing="10">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="LOCAL MODULE DATA" FontSize="10" Foreground="#C8A9FF" FontWeight="SemiBold"/>
+                <TextBlock Grid.Column="1" Text="READ-ONLY · ON THIS DEVICE" FontSize="8" Foreground="#716A7D"/>
+              </Grid>
+              <ItemsControl ItemsSource="{Binding ModuleEntries}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border CornerRadius="12" Padding="16,13" Margin="0,0,0,8"
+                            Background="#15141D" BorderBrush="#30283E" BorderThickness="1"
+                            Classes="info-card">
+                      <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                        <TextBlock Text="{Binding Title}" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#E9E3F2" TextWrapping="Wrap"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="11"
+                                   Foreground="#C6A6FF" TextWrapping="Wrap" MaxWidth="420"
+                                   HorizontalAlignment="Right" TextAlignment="Right"/>
+                        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Detail}"
+                                   Margin="0,6,0,0" FontSize="9" Foreground="#928A9F"
+                                   TextWrapping="Wrap"/>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
           </StackPanel>
 
           <TextBlock Text="LOCAL DATA · NO ACCOUNT REQUIRED" Foreground="#716A7D"
@@ -239,7 +273,7 @@
           <TextBlock Text="INITIALIZING YOUR COMMAND CENTER" FontSize="8"
                      Foreground="#706981" HorizontalAlignment="Center"/>
         </StackPanel>
-        <TextBlock Grid.Row="2" Text="v0.0.1  ·  WINDOWS" FontSize="9"
+        <TextBlock Grid.Row="2" Text="v0.1.0  ·  WINDOWS" FontSize="9"
                    Foreground="#716A7D" HorizontalAlignment="Center"
                    VerticalAlignment="Center" Margin="0,0,0,28"/>
       </Grid>
