@@ -23,6 +23,17 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - name: Generate branded Windows icon
+        shell: pwsh
+        run: .\build\Generate-AppIcon.ps1
+
+      - name: Verify generated icon
+        shell: pwsh
+        run: |
+          $icon = "src/NixON.App/Assets/nixon.ico"
+          if (-not (Test-Path $icon)) { throw "NixON icon was not generated." }
+          if ((Get-Item $icon).Length -lt 1000) { throw "Generated NixON icon is unexpectedly small." }
+
       - name: Restore
         run: dotnet restore NixON.sln
 
@@ -39,7 +50,7 @@ jobs:
         run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer/NixON.iss'
         shell: pwsh
 
-      - name: Smoke-test installer and application launch
+      - name: Smoke-test installer, app icon, launch, and uninstaller
         shell: pwsh
         run: |
           $installer = Get-ChildItem "installer/output/*.exe" | Select-Object -First 1
@@ -51,6 +62,14 @@ jobs:
 
           $appExe = Join-Path $installDir "NixON.App.exe"
           if (-not (Test-Path $appExe)) { throw "Installed application executable was not found at $appExe." }
+          $appIcon = [System.Drawing.Icon]::ExtractAssociatedIcon($appExe)
+          if ($null -eq $appIcon) { throw "Application executable does not expose an associated Windows icon." }
+          $appIcon.Dispose()
+
+          $uninstaller = Join-Path $installDir "unins000.exe"
+          if (-not (Test-Path $uninstaller)) { throw "Uninstaller was not created." }
+          $startMenu = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\NixON PC Command Center"
+          if (-not (Test-Path (Join-Path $startMenu "Uninstall NixON.lnk"))) { throw "Start Menu uninstall shortcut was not created." }
 
           $app = Start-Process -FilePath $appExe -PassThru
           Start-Sleep -Seconds 10
@@ -58,8 +77,6 @@ jobs:
           if ($app.HasExited) { throw "NixON exited during the launch smoke test (exit code $($app.ExitCode))." }
 
           Stop-Process -Id $app.Id -Force
-          $uninstaller = Join-Path $installDir "unins000.exe"
-          if (-not (Test-Path $uninstaller)) { throw "Uninstaller was not created." }
           $uninstall = Start-Process -FilePath $uninstaller -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART") -Wait -PassThru
           if ($uninstall.ExitCode -ne 0) { throw "Uninstaller failed with exit code $($uninstall.ExitCode)." }
           if (Test-Path $installDir) { throw "Installation directory still exists after uninstall." }
