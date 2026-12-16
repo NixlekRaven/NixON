@@ -40,7 +40,7 @@
 
         <Border Background="#171620" CornerRadius="16" Padding="24" BorderBrush="#302B3D" BorderThickness="1">
           <StackPanel Spacing="10">
-            <TextBlock Text="WELCOME TO NIXON" Foreground="#B58CFF" FontSize="11" CharacterSpacing="2"/>
+            <TextBlock Text="WELCOME TO NIXON" Foreground="#B58CFF" FontSize="11"/>
             <TextBlock Text="Everything. Under One Control." FontSize="25" FontWeight="SemiBold"/>
             <TextBlock Text="The foundation is in place. Your command center will grow module by module." Foreground="#A7A2B2" TextWrapping="Wrap"/>
             <TextBlock Text="{Binding StatusMessage}" Foreground="#8F89A0" FontSize="12"/>
