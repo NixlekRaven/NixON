@@ -72,7 +72,7 @@
     </Border>
 
     <!-- Main command deck -->
-    <Grid Grid.Column="1" RowDefinitions="Auto,*">
+    <Grid x:Name="PageContent" Grid.Column="1" RowDefinitions="Auto,*" Classes="page-content">
       <Border Grid.Row="0" Background="#0D0D14" BorderBrush="#242130"
               BorderThickness="0,0,0,1" Padding="28,18">
         <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
@@ -196,7 +196,7 @@
           <TextBlock Text="EVERYTHING. UNDER ONE CONTROL." FontSize="10"
                      Foreground="#B99AFF" HorizontalAlignment="Center"/>
           <Border Width="150" Height="2" Background="#292039" CornerRadius="2" Margin="0,8,0,0">
-            <Border Width="50" HorizontalAlignment="Left" Background="#B58CFF"
+            <Border x:Name="SplashProgress" Width="50" HorizontalAlignment="Left" Background="#B58CFF"
                     CornerRadius="2" Classes="splash-progress"/>
           </Border>
           <TextBlock Text="INITIALIZING YOUR COMMAND CENTER" FontSize="8"
