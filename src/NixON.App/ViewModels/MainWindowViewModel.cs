@@ -13,6 +13,7 @@ public partial class MainWindowViewModel : ObservableObject
     [ObservableProperty] private string _pageStatus = "READY";
     [ObservableProperty] private string _pageDescription = "Your local PC overview is available. Choose a module from the sidebar to see its current development status.";
     [ObservableProperty] private bool _isOverview = true;
+    [ObservableProperty] private bool _isModulePage;
     [ObservableProperty] private string _hostName = Environment.MachineName;
     [ObservableProperty] private string _operatingSystem = Environment.OSVersion.VersionString;
     [ObservableProperty] private string _appVersion = "0.0.1";
@@ -38,6 +39,7 @@ public partial class MainWindowViewModel : ObservableObject
 
         SelectedPage = page;
         IsOverview = string.Equals(page, "Overview", StringComparison.Ordinal);
+        IsModulePage = !IsOverview;
 
         if (IsOverview)
         {
