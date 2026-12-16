@@ -10,12 +10,12 @@ Every function, setting, status, and option should provide the useful context av
 
 Motion should be meaningful, performant, and accessible. Respect Windows reduced-motion preferences where practical; provide a calm mode in settings when animation controls are introduced. Never let decorative effects obscure information or delay essential actions.
 
-## v0.0.x — Foundation
+## v0.1.0 — First feature milestone
 - Three-second animated brand intro and opening sequence
 - Compact hover-expanding left navigation rail with version at the bottom
 - Complete cohesive redesign of dashboard, buttons, panels, page surfaces, and interactions
 - Motion-design system for page transitions, hover feedback, and state changes
-- Application shell, navigation, and command-deck layout
+- Application shell, navigation, and command-deck layout\n- Read-only local snapshots across the core module set\n- Windows system inventory, network adapters, storage, process list, and installed-app registry view\n- Explicit data-source, permission, and safety disclosures on module pages\n- Contextual hand-off to relevant Windows utilities
 - Distinctive NixON Windows executable and installer identity
 - Branded installer, Start Menu shortcuts, and tested uninstall path
 - Dashboard and basic system snapshot
@@ -23,7 +23,7 @@ Motion should be meaningful, performant, and accessible. Respect Windows reduced
 - Settings, diagnostics, and application lifecycle
 - CI build validation, installer smoke tests, and uninstall verification
 
-## Future module tracks
+## Follow-up feature tracks
 1. System information and hardware telemetry
 2. Network diagnostics and security integrations
 3. File management and storage analysis
