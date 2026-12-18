@@ -1,45 +1,41 @@
-# NixON PC Command Center
+# NixON — Live PC Performance Monitor
 
-**Everything. Under One Control.**
+**Your PC. Every second.**
 
-NixON is a free, Windows-first desktop command center designed to bring everyday PC information and utilities into one cohesive application.
+NixON is a free, Windows-first PC performance monitoring and hardware diagnostics application. It continuously samples available system telemetry, presents live readings, and automatically analyses performance conditions locally.
 
-> **Current development version: `0.0.1` — foundation phase.**
->
-> This is an early development build. Features shown in the roadmap are planned, not claims about functionality already implemented.
+## Core monitoring
 
-## Creative direction
+- **CPU:** processor identity, utilization, temperature, clock, and power sensors where exposed.
+- **GPU:** graphics adapter identity, utilization, temperature, clock, and power sensors where exposed.
+- **RAM:** installed/used physical memory and live utilization.
+- **Motherboard:** board and BIOS identity, plus available motherboard sensors.
+- **Drivers:** signed driver inventory for graphics, audio, network, and system devices.
+- **Displays:** connected monitor inventory exposed by Windows.
+- **Audio and microphone:** active playback/capture endpoints and default devices.
+- **Network:** Wi-Fi and Ethernet adapter state, link speed, IP, gateway, DNS servers, live aggregate receive/send throughput, ICMP ping to 1.1.1.1, and DNS resolution status.
+- **Automatic analysis:** checks each sample for high utilization, thermal pressure, memory pressure, latency, sudden changes, and possible CPU/GPU-limited workloads.
 
-NixON is being designed as a premium, distinctive desktop experience—not a generic utility dashboard. The visual direction includes a custom angular identity, deep graphite surfaces, electric-violet light, refined typography, layered panels, fluid transitions, purposeful micro-interactions, and expressive motion graphics. Animation should communicate state and guide attention rather than distract from the work.
+## Sampling and data freshness
 
-Every module and setting should explain what it does, why it matters, the information it can provide, its requirements, and the impact of available actions. Where a feature is not implemented or a data source is unavailable, NixON must say so clearly rather than show invented information.
+The monitor targets a one-second collection and analysis cycle. Hardware sensor availability and refresh timing depend on the device, firmware, drivers, and permissions. Driver, monitor, and audio inventories refresh periodically rather than being re-enumerated every second. DNS is checked periodically to avoid unnecessary repeated lookups.
 
-## Project goals
+Network download/upload figures are measured from Windows network-interface byte counters. They represent current adapter traffic, not an internet speed-test result. Ping uses ICMP and can be blocked by some networks.
 
-- Free to use, with no subscriptions, paid APIs, advertisements, or mandatory account.
-- Local-first processing and privacy-respecting defaults.
-- A premium, motion-led interface with smooth transitions and thoughtful interaction design.
-- Detailed explanations, status, context, and safe guidance throughout every feature.
-- Clear user confirmation before destructive or privileged operations.
-- Modular architecture so features can be added without destabilizing the application.
+## Technology
 
-## Platform and distribution
+- Windows 10/11 x64
+- C# / .NET 10
+- Avalonia UI
+- LibreHardwareMonitor for supported hardware sensors
+- NAudio for Windows audio endpoint enumeration
+- Windows APIs and WMI for system, device, and driver inventory
 
-- Initial target: Windows 10 and Windows 11 (64-bit).
-- Distribution: Windows installer with branded application/setup icons.
-- The installer creates Start Menu and optional desktop shortcuts.
-- Windows Add/Remove Programs registration and a dedicated Start Menu uninstaller shortcut are included.
-- Other operating systems are not supported in this initial phase.
+## Privacy and permissions
 
-## v0.0.1 foundation
+Telemetry and analysis run locally. NixON does not require an account, cloud service, subscription, or paid API. It does not change hardware settings, overclock devices, modify network configuration, record microphone audio, or upload telemetry.
 
-The first development milestone establishes the application shell, navigation, dashboard overview, basic local system information, and build/package automation. Advanced tools and live hardware readings will be integrated in later increments and will only display values actually reported by the host system.
-
-## Planned modules
-
-Dashboard · System Information · Hardware Monitor · File Manager · Security Center · Network Toolkit · Universal Launcher · Game Center · Application Manager · Storage & Cleanup · Process & Startup Manager · Tools Library · Settings & Extensions.
-
-See [the roadmap](docs/ROADMAP.md) and [feature status](docs/FEATURES.md).
+Some motherboard, CPU, and GPU sensors may require elevated access or a compatible hardware driver. NixON does not silently elevate itself; unavailable readings are labelled rather than fabricated.
 
 ## Build from source
 
@@ -48,13 +44,13 @@ Requirements:
 - Windows 10/11 x64 for the initial target
 - Inno Setup 6 only when building the Windows installer
 
-Generate the branded icon before building:
+Generate the branded icon:
 
 ```powershell
 .\build\Generate-AppIcon.ps1
 ```
 
-Then build and run:
+Build and run:
 
 ```powershell
 dotnet restore NixON.sln
@@ -62,25 +58,8 @@ dotnet build NixON.sln --configuration Release
 dotnet run --project src/NixON.App/NixON.App.csproj
 ```
 
-To create the installer after publishing the app:
-
-```powershell
-dotnet publish src/NixON.App/NixON.App.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/publish/win-x64
-& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer/NixON.iss
-```
-
-The GitHub Actions Windows workflow generates the icon, builds the app and installer, checks the executable icon, launches the installed application, and verifies that the uninstaller removes the installation directory.
-
-## Privacy and security
-
-NixON is not an antivirus replacement and does not claim to provide complete endpoint protection. Planned security features will integrate with existing Windows security capabilities and optional user-installed tools. NixON will not disable Microsoft Defender, silently delete files, or silently upload personal data.
-
-Read [SECURITY.md](SECURITY.md) before reporting a vulnerability.
-
-## Contributing
-
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and open an issue before undertaking large changes.
+The GitHub Actions Windows workflow builds and publishes the app, creates the installer, and smoke-tests installation, launch, and uninstall.
 
 ## License
 
-MIT. Third-party dependencies retain their own licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) as dependencies are added.
+MIT for NixON. Third-party dependencies retain their own licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

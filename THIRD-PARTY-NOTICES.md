@@ -1,7 +1,18 @@
 # Third-party notices
 
-NixON is intended to use free and open-source dependencies. This file will list the exact package versions, licenses, and notices included in each distributable release.
+NixON is distributed under the MIT License. Direct NuGet dependencies used by the application include:
 
-Current direct NuGet dependencies are declared in src/NixON.App/NixON.App.csproj. Their license terms must be reviewed and included in release packaging before a public binary release.
+| Package | Version | License / notice |
+|---|---:|---|
+| Avalonia | 11.3.13 | MIT |
+| Avalonia.Desktop | 11.3.13 | MIT |
+| Avalonia.Themes.Fluent | 11.3.13 | MIT |
+| Avalonia.Fonts.Inter | 11.3.13 | MIT |
+| LibreHardwareMonitorLib | 0.9.6 | Mozilla Public License 2.0 (MPL-2.0) |
+| NAudio | 2.2.1 | MIT |
+| CommunityToolkit.Mvvm | 8.4.0 | MIT |
+| System.Management | 10.0.2 | MIT |
+| Serilog | 4.3.0 | Apache-2.0 |
+| Serilog.Sinks.File | 6.0.0 | Apache-2.0 |
 
-No third-party binary is bundled in the repository at this stage.
+Transitive dependencies may have additional license terms. Release packaging must retain required notices and comply with each dependency's license. The LibreHardwareMonitor project and its license details are available at https://github.com/LibreHardwareMonitor/LibreHardwareMonitor.

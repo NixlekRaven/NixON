@@ -1,41 +1,41 @@
 # NixON Roadmap
 
-This roadmap describes intended work, not completed functionality. Every published release must use the next sequential version number.
+NixON is now focused exclusively on live PC performance monitoring, hardware telemetry, and local diagnostics. Every published release must use the next sequential version number.
 
-## Product experience standard
+## Product standard
 
-NixON should feel like a premium, original desktop command center. The intended visual language is deep graphite, electric-violet light, crisp typography, layered surfaces, a distinctive angular NixON identity, fluid transitions, expressive but purposeful motion graphics, and refined micro-interactions. The interface should be cohesive across every module, not a collection of unrelated screens.
+- One-second target for live telemetry and automatic analysis.
+- Clear source, unit, timestamp, and availability state for every metric.
+- Never invent sensor readings or treat unsupported values as zero.
+- Local-first processing, no account, cloud dependency, telemetry upload, or paid API.
+- Read-only operation: no overclocking, undervolting, fan-curve changes, or network configuration changes.
+- Premium graphite/purple UI with useful motion that does not obstruct monitoring.
 
-Every function, setting, status, and option should provide the useful context available: what it does, why it exists, what data it reads or changes, its source and freshness, required permissions or dependencies, expected results, limitations, and potential risks. Actions should explain their effect before execution and report the actual result afterward. Unavailable data must be labelled unavailable, never guessed.
+## Monitoring scope
 
-Motion should be meaningful, performant, and accessible. Respect Windows reduced-motion preferences where practical; provide a calm mode in settings when animation controls are introduced. Never let decorative effects obscure information or delay essential actions.
+1. CPU utilization, temperature, clock, power, identity, and relevant sensors.
+2. GPU utilization, temperature, clock, power, identity, and VRAM/sensor details where supported.
+3. RAM capacity, use, pressure, and trends.
+4. Motherboard, BIOS, chipset, and board sensors.
+5. Driver versions and device inventory.
+6. Connected displays and their available properties.
+7. Playback and microphone endpoint details without recording audio.
+8. Wi-Fi and Ethernet state, adapter details, link speed, IP, gateway, and DNS.
+9. Live network throughput, ping, and DNS resolution status.
+10. Automatic analysis, trend detection, and understandable diagnostic hints.
 
-## v0.0.x — Foundation
-- Three-second animated brand intro and opening sequence
-- Compact hover-expanding left navigation rail with version at the bottom
-- Complete cohesive redesign of dashboard, buttons, panels, page surfaces, and interactions
-- Motion-design system for page transitions, hover feedback, and state changes
-- Application shell, navigation, and command-deck layout
-- Distinctive NixON Windows executable and installer identity
-- Branded installer, Start Menu shortcuts, and tested uninstall path
-- Dashboard and basic system snapshot
-- Smooth interaction states and a scalable motion-design foundation
-- Settings, diagnostics, and application lifecycle
-- CI build validation, installer smoke tests, and uninstall verification
+## Validation priorities
 
-## Future module tracks
-1. System information and hardware telemetry
-2. Network diagnostics and security integrations
-3. File management and storage analysis
-4. Universal launcher and game library
-5. Application and startup management
-6. Local utility toolbox
-7. Accessibility, localization, and performance
-8. Rich module-specific visualizations, guided workflows, and contextual help
+- Test on AMD, Intel, and NVIDIA hardware combinations where available.
+- Validate sensor names, units, and availability across motherboard vendors.
+- Measure one-second sampling overhead and ensure slow WMI/network calls do not stall the UI.
+- Distinguish unavailable sensors from genuine zero values.
+- Validate Wi-Fi, Ethernet, VPN, disconnected, and ICMP-blocked network states.
+- Test audio endpoint changes and multiple displays while the app is running.
 
 ## Release policy
+
 - First release: v0.0.1
-- Increment the patch number sequentially: v0.0.2, v0.0.3, ...
-- After v0.0.99, continue with v0.1.0.
+- Increment patch versions sequentially through v0.0.99, then continue with v0.1.0.
 - Do not skip published version numbers or reuse tags.
 - A GitHub Release and Git tag are created only after the corresponding build and checks have passed.
