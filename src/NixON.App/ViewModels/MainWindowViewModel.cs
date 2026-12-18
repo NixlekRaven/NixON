@@ -1,53 +1,83 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using NixON.Models;
 using NixON.Services;
 
 namespace NixON.ViewModels;
 
 public partial class MainWindowViewModel : ObservableObject
 {
-    private readonly SystemSnapshotService _system = new();
-    private readonly ModuleExplorerService _modules = new();
+    private readonly LiveMonitoringService _monitor = new();
+    private readonly PerformanceAnalysisService _analysis = new();
+    private CancellationTokenSource? _monitorCancellation;
+    private MonitoringSnapshot? _previousSnapshot;
 
     [ObservableProperty] private string _selectedPage = "Overview";
-    [ObservableProperty] private string _pageSubtitle = "Your PC, at a glance.";
-    [ObservableProperty] private string _pageStatus = "LOCAL SNAPSHOT";
-    [ObservableProperty] private string _pageDescription = "A read-only view of information Windows makes available to your current account.";
-    [ObservableProperty] private string _pagePurpose = "A local command center for your Windows PC.";
-    [ObservableProperty] private string _pageDataSource = "Windows APIs, WMI, local registry inventory, and local file-system metadata where applicable.";
-    [ObservableProperty] private string _pageRequirements = "Standard user permissions. Some Windows-protected details may be unavailable.";
-    [ObservableProperty] private string _pageSafety = "Read-only by default. NixON does not delete files, terminate processes, or change system settings.";
     [ObservableProperty] private bool _isOverview = true;
-    [ObservableProperty] private bool _isModulePage;
-    [ObservableProperty] private bool _sidebarExpanded;
-    [ObservableProperty] private double _sidebarWidth = 76;
-    [ObservableProperty] private string _hostName = Environment.MachineName;
-    [ObservableProperty] private string _operatingSystem = Environment.OSVersion.VersionString;
+    [ObservableProperty] private string _monitoringStatus = "STARTING LIVE MONITOR";
+    [ObservableProperty] private string _healthStatus = "WAITING";
+    [ObservableProperty] private string _lastUpdated = "Collecting first sample...";
+    [ObservableProperty] private string _sensorStatus = "Initializing sensor provider...";
+    [ObservableProperty] private string _cpuName = "Detecting processor...";
+    [ObservableProperty] private string _gpuName = "Detecting graphics...";
+    [ObservableProperty] private string _motherboardName = "Detecting motherboard...";
+    [ObservableProperty] private string _biosName = "Detecting BIOS...";
+    [ObservableProperty] private string _memorySummary = "Detecting memory...";
+    [ObservableProperty] private string _wifiDetails = "Detecting Wi-Fi...";
+    [ObservableProperty] private string _lanDetails = "Detecting Ethernet...";
+    [ObservableProperty] private string _displayDetails = "Detecting displays...";
+    [ObservableProperty] private string _playbackDetails = "Detecting audio...";
+    [ObservableProperty] private string _microphoneDetails = "Detecting microphones...";
+    [ObservableProperty] private string _networkDetails = "Waiting for network...";
+    [ObservableProperty] private string _dnsStatus = "Checking DNS...";
+    [ObservableProperty] private string _pingText = "—";
+    [ObservableProperty] private string _downloadText = "0.00 Mbps";
+    [ObservableProperty] private string _uploadText = "0.00 Mbps";
+    [ObservableProperty] private string _cpuTemperatureText = "N/A";
+    [ObservableProperty] private string _gpuTemperatureText = "N/A";
+    [ObservableProperty] private string _cpuClockText = "N/A";
+    [ObservableProperty] private string _gpuClockText = "N/A";
+    [ObservableProperty] private string _cpuPowerText = "N/A";
+    [ObservableProperty] private string _gpuPowerText = "N/A";
+    [ObservableProperty] private double _cpuUsage;
+    [ObservableProperty] private double _gpuUsage;
+    [ObservableProperty] private double _ramUsage;
+    [ObservableProperty] private string _cpuUsageText = "0%";
+    [ObservableProperty] private string _gpuUsageText = "N/A";
+    [ObservableProperty] private string _ramUsageText = "0%";
+    [ObservableProperty] private string _ramCapacityText = "—";
+    [ObservableProperty] private string _analysisSummary = "Waiting for telemetry...";
     [ObservableProperty] private string _appVersion = "0.1.0";
-    [ObservableProperty] private string _statusMessage = "Local session · No account required";
-    [ObservableProperty] private string _pageActionLabel = "OPEN WINDOWS TOOL";
-    [ObservableProperty] private string _lastUpdated = "Not refreshed yet";
 
-    public ObservableCollection<ModuleEntry> ModuleEntries { get; } = [];
-    public string[] NavigationItems { get; } =
+    public ObservableCollection<string> NavigationItems { get; } =
     [
-        "Overview", "System Information", "Hardware Monitor", "File Manager",
-        "Security Center", "Network Toolkit", "Universal Launcher", "Game Center",
-        "Application Manager", "Storage & Cleanup", "Process Manager", "Tools Library",
-        "Settings"
+        "Overview", "Motherboard", "CPU", "GPU", "RAM", "Drivers",
+        "Monitors", "Audio & Mic", "Network", "Analysis"
     ];
 
-    public string ProcessorName => _system.GetProcessorName();
-    public string TotalMemory => _system.GetPhysicalMemorySummary();
-    public string WindowsVersion => _system.GetWindowsVersion();
+    public ObservableCollection<MonitorDetail> Details { get; } = [];
+    public ObservableCollection<string> AnalysisFindings { get; } = [];
 
-    public MainWindowViewModel() => RefreshModule();
-
-    public void SetSidebarExpanded(bool expanded)
+    public void StartMonitoring()
     {
-        SidebarExpanded = expanded;
-        SidebarWidth = expanded ? 258 : 76;
+        if (_monitorCancellation is not null)
+            return;
+
+        _monitorCancellation = new CancellationTokenSource();
+        MonitoringStatus = "LIVE · 1 SECOND SAMPLING";
+        _ = MonitorLoopAsync(_monitorCancellation.Token);
+    }
+
+    public void StopMonitoring()
+    {
+        _monitorCancellation?.Cancel();
+        _monitorCancellation?.Dispose();
+        _monitorCancellation = null;
+        _monitor.Dispose();
+        MonitoringStatus = "MONITORING STOPPED";
     }
 
     [RelayCommand]
@@ -57,142 +87,134 @@ public partial class MainWindowViewModel : ObservableObject
             return;
 
         SelectedPage = page;
-        IsOverview = string.Equals(page, "Overview", StringComparison.Ordinal);
-        IsModulePage = !IsOverview;
-        PageSubtitle = GetPageSubtitle(page);
-        PagePurpose = GetPagePurpose(page);
-        PageDataSource = GetPageDataSource(page);
-        PageRequirements = GetPageRequirements(page);
-        PageSafety = GetPageSafety(page);
-        PageDescription = GetPageDescription(page);
-        PageActionLabel = page == "Overview" ? "OPEN SYSTEM INFORMATION" : page switch
+        RefreshVisibleDetails();
+    }
+
+    private async Task MonitorLoopAsync(CancellationToken cancellationToken)
+    {
+        while (!cancellationToken.IsCancellationRequested)
         {
-            "File Manager" => "OPEN FILE EXPLORER",
-            "Security Center" => "OPEN WINDOWS SECURITY",
-            "Network Toolkit" => "OPEN NETWORK SETTINGS",
-            "Application Manager" => "OPEN INSTALLED APPS",
-            "Storage & Cleanup" => "OPEN STORAGE SETTINGS",
-            "Process Manager" or "Hardware Monitor" => "OPEN TASK MANAGER",
-            "System Information" => "OPEN SYSTEM INFORMATION",
-            "Tools Library" => "OPEN CONTROL PANEL",
-            "Settings" => "OPEN WINDOWS SETTINGS",
-            _ => "OPEN WINDOWS TOOL"
+            var timer = Stopwatch.StartNew();
+            try
+            {
+                var snapshot = await _monitor.CaptureAsync(cancellationToken).ConfigureAwait(false);
+                var findings = _analysis.Analyze(snapshot, _previousSnapshot);
+                var health = _analysis.GetHealthLabel(snapshot);
+                _previousSnapshot = snapshot;
+
+                await Dispatcher.UIThread.InvokeAsync(() => ApplySnapshot(snapshot, findings, health));
+            }
+            catch (OperationCanceledException)
+            {
+                break;
+            }
+            catch (Exception ex)
+            {
+                await Dispatcher.UIThread.InvokeAsync(() =>
+                {
+                    MonitoringStatus = "PARTIAL DATA · " + ex.Message;
+                    LastUpdated = "Last successful sample: " + DateTime.Now.ToString("HH:mm:ss");
+                });
+            }
+
+            var remaining = TimeSpan.FromSeconds(1) - timer.Elapsed;
+            if (remaining > TimeSpan.Zero)
+            {
+                try { await Task.Delay(remaining, cancellationToken).ConfigureAwait(false); }
+                catch (OperationCanceledException) { break; }
+            }
+        }
+    }
+
+    private void ApplySnapshot(MonitoringSnapshot snapshot, IReadOnlyList<string> findings, string health)
+    {
+        CpuName = snapshot.CpuName;
+        GpuName = snapshot.GpuName;
+        MotherboardName = snapshot.MotherboardName;
+        BiosName = snapshot.BiosName;
+        MemorySummary = snapshot.MemorySummary;
+        WifiDetails = snapshot.WifiDetails;
+        LanDetails = snapshot.LanDetails;
+        DisplayDetails = snapshot.DisplayDetails;
+        PlaybackDetails = snapshot.PlaybackDetails;
+        MicrophoneDetails = snapshot.MicrophoneDetails;
+        NetworkDetails = snapshot.NetworkDetails;
+        DnsStatus = snapshot.DnsStatus;
+        SensorStatus = snapshot.SensorStatus;
+
+        CpuUsage = snapshot.CpuUsage;
+        GpuUsage = snapshot.GpuUsage;
+        RamUsage = snapshot.RamUsage;
+        CpuUsageText = snapshot.CpuUsage.ToString("0") + "%";
+        GpuUsageText = snapshot.GpuUsage.ToString("0") + "%";
+        RamUsageText = snapshot.RamUsage.ToString("0") + "%";
+        RamCapacityText = snapshot.RamUsedGb.ToString("0.0") + " / " + snapshot.RamTotalGb.ToString("0.0") + " GB";
+        CpuTemperatureText = FormatSensor(snapshot.CpuTemperature, "°C");
+        GpuTemperatureText = FormatSensor(snapshot.GpuTemperature, "°C");
+        CpuClockText = FormatSensor(snapshot.CpuClockMhz, " MHz");
+        GpuClockText = FormatSensor(snapshot.GpuClockMhz, " MHz");
+        CpuPowerText = FormatSensor(snapshot.CpuPowerWatts, " W");
+        GpuPowerText = FormatSensor(snapshot.GpuPowerWatts, " W");
+        PingText = snapshot.PingMilliseconds.HasValue ? snapshot.PingMilliseconds.Value.ToString("0.0") + " ms" : "Timeout";
+        DownloadText = snapshot.DownloadMbps.ToString("0.00") + " Mbps";
+        UploadText = snapshot.UploadMbps.ToString("0.00") + " Mbps";
+        HealthStatus = health;
+        MonitoringStatus = "LIVE · 1 SECOND SAMPLING";
+        LastUpdated = "Updated " + snapshot.CapturedAt.ToLocalTime().ToString("HH:mm:ss");
+
+        AnalysisFindings.Clear();
+        foreach (var finding in findings)
+            AnalysisFindings.Add(finding);
+        AnalysisSummary = findings.Count == 1 &&
+                          findings[0].StartsWith("No unusual", StringComparison.Ordinal)
+            ? "No abnormal readings detected"
+            : findings.Count + " condition(s) to review";
+
+        _latestDetails = snapshot.Details;
+        RefreshVisibleDetails();
+    }
+
+    private IReadOnlyList<MonitorDetail> _latestDetails = [];
+
+    private void RefreshVisibleDetails()
+    {
+        Details.Clear();
+        var group = SelectedPage switch
+        {
+            "Motherboard" => "Motherboard",
+            "CPU" => "CPU",
+            "GPU" => "GPU",
+            "RAM" => "Memory",
+            "Drivers" => "Drivers",
+            "Monitors" => "Displays",
+            "Audio & Mic" => "Audio",
+            "Network" => "Network",
+            "Analysis" => "Analysis",
+            _ => ""
         };
-        RefreshModule();
-    }
 
-    [RelayCommand]
-    private void RefreshModule()
-    {
-        ModuleEntries.Clear();
-        foreach (var entry in _modules.GetEntries(SelectedPage))
-            ModuleEntries.Add(entry);
-        LastUpdated = $"Updated {DateTime.Now:HH:mm:ss}";
-        PageStatus = "LOCAL READ-ONLY DATA";
-    }
+        if (SelectedPage == "Overview")
+            return;
 
-    [RelayCommand]
-    private void OpenModuleTool()
-    {
-        try
+        if (SelectedPage == "Analysis")
         {
-            _modules.OpenModule(SelectedPage == "Overview" ? "System Information" : SelectedPage);
-            StatusMessage = $"Opened the Windows tool for {SelectedPage}.";
+            foreach (var finding in AnalysisFindings)
+                Details.Add(new MonitorDetail("Analysis", "Automatic finding", finding));
+            return;
         }
-        catch (Exception ex)
-        {
-            StatusMessage = $"Could not open the Windows tool: {ex.Message}";
-        }
+
+        foreach (var detail in _latestDetails.Where(d =>
+                     string.IsNullOrEmpty(group) ||
+                     d.Group.Equals(group, StringComparison.OrdinalIgnoreCase)))
+            Details.Add(detail);
     }
 
-    private static string GetPageSubtitle(string page) => page switch
-    {
-        "Overview" => "Your PC, at a glance.",
-        "System Information" => "A detailed inventory of your Windows device.",
-        "Hardware Monitor" => "Live values Windows can report reliably.",
-        "File Manager" => "Your standard user folders, without risky file operations.",
-        "Security Center" => "A transparent view of registered security information.",
-        "Network Toolkit" => "Network adapters, addresses, gateways, and DNS.",
-        "Universal Launcher" => "Start Menu shortcuts discovered on this PC.",
-        "Game Center" => "Common PC game launchers detected on this device.",
-        "Application Manager" => "Installed application inventory from Windows registration.",
-        "Storage & Cleanup" => "Drive capacity and free-space information.",
-        "Process Manager" => "A read-only view of running processes and memory use.",
-        "Tools Library" => "Useful Windows utilities with direct access.",
-        "Settings" => "Privacy, appearance, and application behavior.",
-        _ => "NixON module"
-    };
+    private static string FormatSensor(double? value, string suffix) =>
+        value.HasValue ? value.Value.ToString("0.0") + suffix : "N/A";
 
-    private static string GetPageDescription(string page) => page switch
+    partial void OnSelectedPageChanged(string value)
     {
-        "Overview" => "A read-only snapshot of your local Windows device.",
-        "System Information" => "Hardware and operating-system details collected from Windows WMI. Missing fields are shown as unavailable.",
-        "Hardware Monitor" => "CPU load and memory counters are sampled from Windows. Temperatures and fan speeds remain unavailable unless a verified sensor provider is added.",
-        "File Manager" => "Displays standard user folders and item counts. File deletion, movement, and renaming are intentionally not enabled.",
-        "Security Center" => "Shows registered antivirus product names when Windows Security Center exposes them. This is not a malware scan or a guarantee of active protection.",
-        "Network Toolkit" => "Lists network adapters and their current addresses. No adapter, DNS, firewall, or routing configuration is changed.",
-        "Universal Launcher" => "Lists Start Menu shortcuts found in common Windows locations. The full shortcut launch/search experience is still being expanded.",
-        "Game Center" => "Checks common installation paths for popular game launchers. It does not claim to index every game library.",
-        "Application Manager" => "Reads installed-app registration entries. Uninstall and modification actions remain delegated to Windows Settings.",
-        "Storage & Cleanup" => "Shows mounted drive capacity and free space. Cleanup is a preview-only area; no files are removed.",
-        "Process Manager" => "Lists running processes and working-set memory. Ending processes and editing startup entries are not enabled.",
-        "Tools Library" => "Provides a catalog of built-in Windows utilities; opening a tool hands control to Windows.",
-        "Settings" => "Shows the current privacy and behavior baseline. Editable in-app preferences are being expanded.",
-        _ => "Local module information."
-    };
-
-    private static string GetPagePurpose(string page) => page switch
-    {
-        "System Information" => "Present Windows, firmware, processor, memory, graphics, motherboard, and storage details.",
-        "Hardware Monitor" => "Display verified resource readings without fabricating unsupported sensor values.",
-        "File Manager" => "Provide a safe starting point for browsing the user's standard folders.",
-        "Security Center" => "Surface Windows security registration while leaving protection decisions to Windows.",
-        "Network Toolkit" => "Explain local connectivity configuration for troubleshooting.",
-        "Universal Launcher" => "Collect common Start Menu shortcuts in one place.",
-        "Game Center" => "Identify common game launcher installations.",
-        "Application Manager" => "Inventory registered desktop applications.",
-        "Storage & Cleanup" => "Show storage capacity before any cleanup decision.",
-        "Process Manager" => "Inspect running processes without terminating them.",
-        "Tools Library" => "Make trusted Windows utilities easier to find.",
-        "Settings" => "Explain NixON's local-first defaults and current preferences.",
-        _ => "A local command center for your Windows PC."
-    };
-
-    private static string GetPageDataSource(string page) => page switch
-    {
-        "System Information" => "Windows Management Instrumentation (WMI): operating system, processor, baseboard, BIOS, video controller, and computer system.",
-        "Hardware Monitor" => "Win32_Processor and Win32_OperatingSystem counters. Temperature/fan sensors are not exposed by this source.",
-        "File Manager" => "Known Windows user folders and local directory metadata.",
-        "Security Center" => "Windows Security Center root\\SecurityCenter2 registration, when available.",
-        "Network Toolkit" => "System.Net.NetworkInformation adapter and IP configuration APIs.",
-        "Universal Launcher" => "Common and current-user Windows Start Menu shortcut directories.",
-        "Game Center" => "Common installation paths for Steam, Epic Games Launcher, EA app, and GOG GALAXY.",
-        "Application Manager" => "Current-user and local-machine uninstall registry entries, 32-bit and 64-bit views.",
-        "Storage & Cleanup" => "DriveInfo mounted-volume capacity and free-space counters.",
-        "Process Manager" => "Windows process enumeration and process working-set counters.",
-        "Tools Library" => "Windows built-in executable and management console names.",
-        "Settings" => "NixON's current local application defaults; no cloud account is used.",
-        _ => "Local Windows information."
-    };
-
-    private static string GetPageRequirements(string page) => page switch
-    {
-        "File Manager" => "Standard user access. Protected folders may be inaccessible.",
-        "Security Center" => "Windows Security Center service and registration may be unavailable on some systems.",
-        "Network Toolkit" => "Standard user access; disconnected adapters are still listed.",
-        "Application Manager" => "Some per-user or packaged apps may not appear in classic uninstall registry entries.",
-        "Process Manager" => "Protected process details may be restricted by Windows.",
-        _ => "Standard user permissions. No administrator elevation is requested by NixON."
-    };
-
-    private static string GetPageSafety(string page) => page switch
-    {
-        "File Manager" => "Read-only folder overview. No file content is opened, moved, renamed, or deleted.",
-        "Security Center" => "No scan is performed. Defender is never disabled; no files are quarantined or uploaded.",
-        "Network Toolkit" => "Read-only inspection. No network settings are changed.",
-        "Storage & Cleanup" => "No cleanup is performed and no files are removed.",
-        "Process Manager" => "Read-only process list. No process is terminated and startup settings are not changed.",
-        "Application Manager" => "Read-only inventory. Uninstall operations are handled by Windows Settings.",
-        _ => "Read-only by default. Opening a Windows utility transfers control to that Windows application."
-    };
+        IsOverview = value == "Overview";
+        RefreshVisibleDetails();
+    }
 }
