@@ -78,6 +78,9 @@ public sealed class LiveMonitoringService : IDisposable
         var gpuLoad = FindSensor(gpuSensors, SensorType.Load);
 
         var details = new List<MonitorDetail>(_inventory);
+        details.Add(new MonitorDetail("Memory", "Physical memory", memory.UsedGb.ToString("0.0") + " / " + memory.TotalGb.ToString("0.0") + " GB · " + memory.UsagePercent.ToString("0.0") + "%"));
+        details.Add(new MonitorDetail("Network", "Wi-Fi adapter", _wifiDetails));
+        details.Add(new MonitorDetail("Network", "Ethernet adapter", _lanDetails));
         foreach (var sensor in sensors)
             details.Add(new MonitorDetail(sensor.Hardware, sensor.Name,
                 sensor.Value.ToString("0.##", CultureInfo.InvariantCulture) + " " + sensor.Unit));
@@ -97,8 +100,8 @@ public sealed class LiveMonitoringService : IDisposable
             MotherboardName = GetInventoryValue("Motherboard", "Board"),
             BiosName = GetInventoryValue("Motherboard", "BIOS"),
             MemorySummary = memory.TotalGb.ToString("0.0") + " GB total · " + memory.UsedGb.ToString("0.0") + " GB used",
-            WifiDetails = GetInventoryValue("Network", "Wi-Fi adapter"),
-            LanDetails = GetInventoryValue("Network", "Ethernet adapter"),
+            WifiDetails = _wifiDetails,
+            LanDetails = _lanDetails,
             DisplayDetails = GetInventoryValue("Displays", "Connected displays"),
             PlaybackDetails = GetInventoryValue("Audio", "Playback devices"),
             MicrophoneDetails = GetInventoryValue("Audio", "Microphones"),
