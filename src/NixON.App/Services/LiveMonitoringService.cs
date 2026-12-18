@@ -110,6 +110,7 @@ public sealed class LiveMonitoringService : IDisposable
             SensorStatus = _sensorStatus,
             CpuUsage = cpuUsage,
             GpuUsage = gpuLoad ?? 0,
+            HasGpuLoad = gpuLoad.HasValue,
             RamUsage = memory.UsagePercent,
             CpuTemperature = cpuTemp,
             GpuTemperature = gpuTemp,

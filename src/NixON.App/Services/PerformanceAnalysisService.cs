@@ -18,7 +18,7 @@ public sealed class PerformanceAnalysisService
         else if (current.CpuTemperature >= 85)
             findings.Add("CPU temperature is elevated. Check airflow, fan operation, and cooler contact.");
 
-        if (current.GpuUsage >= 95)
+        if (current.HasGpuLoad && current.GpuUsage >= 95)
             findings.Add("GPU is under very heavy load. This may be normal during gaming or rendering.");
         if (current.GpuTemperature >= 88)
             findings.Add("GPU temperature is elevated. Check GPU airflow and fan behaviour.");
@@ -46,9 +46,9 @@ public sealed class PerformanceAnalysisService
                 findings.Add("CPU load spiked by at least 35 percentage points in the last sample.");
         }
 
-        if (current.CpuUsage > 80 && current.GpuUsage < 35)
+        if (current.HasGpuLoad && current.CpuUsage > 80 && current.GpuUsage < 35)
             findings.Add("Possible CPU-limited workload: CPU load is high while GPU load is relatively low.");
-        else if (current.GpuUsage > 90 && current.CpuUsage < 65)
+        else if (current.HasGpuLoad && current.GpuUsage > 90 && current.CpuUsage < 65)
             findings.Add("Possible GPU-limited workload: GPU load is high while CPU load is lower.");
 
         if (findings.Count == 0)

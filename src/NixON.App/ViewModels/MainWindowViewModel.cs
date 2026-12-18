@@ -44,6 +44,7 @@ public partial class MainWindowViewModel : ObservableObject
     [ObservableProperty] private string _gpuPowerText = "N/A";
     [ObservableProperty] private double _cpuUsage;
     [ObservableProperty] private double _gpuUsage;
+    [ObservableProperty] private bool _hasGpuLoad;
     [ObservableProperty] private double _ramUsage;
     [ObservableProperty] private string _cpuUsageText = "0%";
     [ObservableProperty] private string _gpuUsageText = "N/A";
@@ -146,7 +147,8 @@ public partial class MainWindowViewModel : ObservableObject
         GpuUsage = snapshot.GpuUsage;
         RamUsage = snapshot.RamUsage;
         CpuUsageText = snapshot.CpuUsage.ToString("0") + "%";
-        GpuUsageText = snapshot.GpuUsage.ToString("0") + "%";
+        HasGpuLoad = snapshot.HasGpuLoad;
+        GpuUsageText = snapshot.HasGpuLoad ? snapshot.GpuUsage.ToString("0") + "%" : "N/A";
         RamUsageText = snapshot.RamUsage.ToString("0") + "%";
         RamCapacityText = snapshot.RamUsedGb.ToString("0.0") + " / " + snapshot.RamTotalGb.ToString("0.0") + " GB";
         CpuTemperatureText = FormatSensor(snapshot.CpuTemperature, "°C");

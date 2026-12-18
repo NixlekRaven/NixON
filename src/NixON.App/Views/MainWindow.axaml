@@ -118,7 +118,7 @@
                 </Grid>
                 <TextBlock Text="{Binding GpuName}" FontSize="11" Foreground="#E8E1F2"
                            TextWrapping="Wrap" MaxLines="2"/>
-                <ProgressBar Minimum="0" Maximum="100" Value="{Binding GpuUsage}" Height="7"
+                <ProgressBar Minimum="0" Maximum="100" Value="{Binding GpuUsage}" IsVisible="{Binding HasGpuLoad}" Height="7"
                              Foreground="#8D75D8" Background="#2A2435"/>
                 <Grid ColumnDefinitions="*,*">
                   <TextBlock Text="{Binding GpuTemperatureText}" FontSize="10" Foreground="#BDB1D0"/>

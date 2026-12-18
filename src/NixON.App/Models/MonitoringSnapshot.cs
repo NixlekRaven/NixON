@@ -18,6 +18,7 @@ public sealed class MonitoringSnapshot
     public string SensorStatus { get; init; } = "Hardware sensor provider starting";
     public double CpuUsage { get; init; }
     public double GpuUsage { get; init; }
+    public bool HasGpuLoad { get; init; }
     public double RamUsage { get; init; }
     public double? CpuTemperature { get; init; }
     public double? GpuTemperature { get; init; }
