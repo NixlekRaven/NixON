@@ -72,7 +72,7 @@ jobs:
 
           $uninstaller = Join-Path $installDir "unins000.exe"
           if (-not (Test-Path $uninstaller)) { throw "Uninstaller was not created." }
-          $startMenu = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\NixON PC Command Center"
+          $startMenu = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\NixON PC Performance Monitor"
           if (-not (Test-Path (Join-Path $startMenu "Uninstall NixON.lnk"))) { throw "Start Menu uninstall shortcut was not created." }
 
           $app = Start-Process -FilePath $appExe -PassThru

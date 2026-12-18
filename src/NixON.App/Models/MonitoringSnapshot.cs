@@ -35,4 +35,4 @@ public sealed class MonitoringSnapshot
 }
 
 public sealed record MonitorDetail(string Group, string Name, string Value, string Status = "Available");
-public sealed record HardwareSensorReading(string Hardware, string HardwareType, string Name, double Value, string Unit);
+public sealed record HardwareSensorReading(string Hardware, string HardwareType, string SensorType, string Name, double Value, string Unit);

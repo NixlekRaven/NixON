@@ -98,7 +98,7 @@ public partial class MainWindowViewModel : ObservableObject
             var timer = Stopwatch.StartNew();
             try
             {
-                var snapshot = await _monitor.CaptureAsync(cancellationToken).ConfigureAwait(false);
+                var snapshot = await Task.Run(() => _monitor.CaptureAsync(cancellationToken), cancellationToken).ConfigureAwait(false);
                 var findings = _analysis.Analyze(snapshot, _previousSnapshot);
                 var health = _analysis.GetHealthLabel(snapshot);
                 _previousSnapshot = snapshot;

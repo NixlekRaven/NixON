@@ -100,7 +100,7 @@ public sealed class LiveMonitoringService : IDisposable
             MotherboardName = GetInventoryValue("Motherboard", "Board"),
             BiosName = GetInventoryValue("Motherboard", "BIOS"),
             MemorySummary = memory.TotalGb.ToString("0.0") + " GB total · " + memory.UsedGb.ToString("0.0") + " GB used",
-            WifiDetails = _wifiDetails,
+            WifiDetails = _wifiDetails + (string.IsNullOrWhiteSpace(_wifiRadioDetails) ? "" : " · " + _wifiRadioDetails),
             LanDetails = _lanDetails,
             DisplayDetails = GetInventoryValue("Displays", "Connected displays"),
             PlaybackDetails = GetInventoryValue("Audio", "Playback devices"),
@@ -171,7 +171,7 @@ public sealed class LiveMonitoringService : IDisposable
             };
 
             readings.Add(new HardwareSensorReading(
-                hardware.Name, hardware.HardwareType.ToString(), sensor.Name,
+                hardware.Name, hardware.HardwareType.ToString(), sensor.SensorType.ToString(), sensor.Name,
                 sensor.Value.Value, unit));
         }
 
@@ -181,14 +181,26 @@ public sealed class LiveMonitoringService : IDisposable
 
     private static double? FindSensor(IEnumerable<HardwareSensorReading> sensors, SensorType type)
     {
-        var typeName = type.ToString();
-        var match = sensors.FirstOrDefault(s =>
-            s.Name.Contains(typeName, StringComparison.OrdinalIgnoreCase) ||
-            (type == SensorType.Temperature && s.Unit == "°C") ||
-            (type == SensorType.Clock && s.Unit == "MHz") ||
-            (type == SensorType.Power && s.Unit == "W") ||
-            (type == SensorType.Load && s.Unit == "%"));
-        return match?.Value;
+        var matches = sensors
+            .Where(s => s.SensorType.Equals(type.ToString(), StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        if (matches.Count == 0)
+            return null;
+
+        var preferred = type switch
+        {
+            SensorType.Temperature => matches.FirstOrDefault(s =>
+                s.Name.Contains("Package", StringComparison.OrdinalIgnoreCase) ||
+                s.Name.Contains("Tctl", StringComparison.OrdinalIgnoreCase) ||
+                s.Name.Contains("Tdie", StringComparison.OrdinalIgnoreCase)),
+            SensorType.Load => matches.FirstOrDefault(s =>
+                s.Name.Contains("Core", StringComparison.OrdinalIgnoreCase) ||
+                s.Name.Contains("3D", StringComparison.OrdinalIgnoreCase)),
+            _ => null
+        };
+
+        return (preferred ?? matches[0]).Value;
     }
 
     private double ReadCpuUsage()
@@ -292,6 +304,7 @@ public sealed class LiveMonitoringService : IDisposable
     private bool _hasNetworkSample;
     private string _wifiDetails = "No active Wi-Fi adapter";
     private string _lanDetails = "No active Ethernet adapter";
+    private string _wifiRadioDetails = "";
 
     private async Task<double?> ReadPingAsync(CancellationToken cancellationToken)
     {
@@ -341,7 +354,58 @@ public sealed class LiveMonitoringService : IDisposable
             "Displays", "Connected displays", ["Name", "ScreenWidth", "ScreenHeight", "PNPDeviceID"]);
         AddDriverDetails();
         AddAudioDetails();
+        RefreshWifiRadioDetails();
         _lastInventoryRefresh = DateTimeOffset.Now;
+    }
+
+
+    private void RefreshWifiRadioDetails()
+    {
+        _wifiRadioDetails = "";
+        try
+        {
+            var start = new ProcessStartInfo
+            {
+                FileName = "netsh.exe",
+                Arguments = "wlan show interfaces",
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                CreateNoWindow = true
+            };
+            using var process = Process.Start(start);
+            if (process is null)
+                return;
+
+            if (!process.WaitForExit(1500))
+            {
+                process.Kill(true);
+                return;
+            }
+
+            var output = process.StandardOutput.ReadToEnd();
+            var ssid = ReadNetshField(output, "SSID");
+            var signal = ReadNetshField(output, "Signal");
+            var channel = ReadNetshField(output, "Channel");
+            var parts = new List<string>();
+            if (!string.IsNullOrWhiteSpace(ssid)) parts.Add("SSID: " + ssid);
+            if (!string.IsNullOrWhiteSpace(signal)) parts.Add("Signal: " + signal);
+            if (!string.IsNullOrWhiteSpace(channel)) parts.Add("Channel: " + channel);
+            _wifiRadioDetails = string.Join(" · ", parts);
+        }
+        catch { }
+    }
+
+    private static string ReadNetshField(string output, string field)
+    {
+        foreach (var line in output.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries))
+        {
+            var separator = line.IndexOf(':');
+            if (separator <= 0)
+                continue;
+            if (line[..separator].Trim().Equals(field, StringComparison.OrdinalIgnoreCase))
+                return line[(separator + 1)..].Trim();
+        }
+        return "";
     }
 
     private void AddWmiDetails(string query, string group, string label, string[] properties)
