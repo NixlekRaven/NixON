@@ -1,32 +1,30 @@
 # Feature status
 
-Legend: **Implemented** = present in source; **Partial** = foundation exists but scope is limited or awaiting full validation; **Planned** = not yet implemented.
+Legend: **Implemented** = present in source; **Partial** = foundation exists but needs device-level validation; **Planned** = not yet implemented.
 
 | Area | Status | Current scope |
 |---|---|---|
-| Application shell | Partial | Dark command deck, layered surfaces, navigation, hover sidebar, three-second intro |
-| Opening intro | Partial | Three-second branded opening sequence with animated progress and fade-out; awaiting Windows CI validation |
-| Hover sidebar | Partial | Compact left rail expands on pointer hover; version label sits at the bottom |
-| Motion design | Partial | Animated sidebar width, button states, card hover, page fade and intro; full motion system is ongoing |
-| Windows application icon | Implemented | Custom generated N monogram embedded into the executable and used by the app window |
-| Installer branding | Implemented | Branded Inno Setup icon and application shortcuts |
-| Uninstaller | Implemented | Windows uninstall registration and Start Menu uninstall shortcut; automated smoke test validates removal |
-| Dashboard | Partial | Local device snapshot; detailed live cards remain limited |
-| System information | Partial | WMI OS, CPU, motherboard, BIOS, graphics, memory, and drive inventory |
-| Hardware monitor | Partial | Windows CPU load and memory counters; temperature/fan sensors unavailable |
-| File manager | Partial | Standard user folder inventory and counts; no file mutation |
-| Security center | Partial | Windows Security Center registered antivirus names; no scan or protection verdict |
-| Network toolkit | Partial | Adapter state, IPv4, gateway, and DNS inventory |
-| Universal launcher | Partial | Common Start Menu shortcut discovery; full launch/search workflow pending |
-| Game center | Partial | Common game launcher path detection |
-| Application manager | Partial | Read-only classic uninstall registry inventory |
-| Storage & cleanup | Partial | Drive capacity/free-space view; cleanup actions disabled |
-| Process manager | Partial | Read-only process list with working-set memory |
-| Tools library | Partial | Catalog of Windows utility launch targets |
-| Settings & extensions | Partial | Local-first defaults and Windows Settings links; in-app preferences pending |
+| Live sampling loop | Partial | One-second target for hardware, CPU, RAM, network throughput, and ping; timing needs real-device validation |
+| CPU monitoring | Partial | CPU identity, Windows system-time utilization, and supported temperature/clock/power sensors |
+| GPU monitoring | Partial | Adapter identity and supported utilization, temperature, clock, and power sensors |
+| RAM monitoring | Implemented | Physical memory used/total and utilization from Windows |
+| Motherboard | Partial | Board/BIOS inventory and available motherboard sensor readings |
+| Drivers | Partial | WMI signed-driver inventory for display, media, network, and system classes |
+| Displays | Partial | Monitor inventory exposed by Windows WMI |
+| Audio and microphone | Partial | Active playback/capture endpoints and default devices; no audio recording |
+| Wi-Fi and LAN | Partial | Active adapter, link speed, IP, gateway, DNS server details |
+| Network throughput | Partial | Aggregate interface receive/send rate, refreshed each sample |
+| Ping and DNS | Partial | ICMP ping to 1.1.1.1 each sample; DNS lookup periodically |
+| Automatic analysis | Partial | Threshold, sudden-change, latency, thermal, memory, and possible bottleneck findings |
+| Premium interface | Partial | Dark graphite/purple live dashboard, category navigation, status cards, and detail views |
+| Installer | Implemented | Branded Windows x64 installer and automated install/launch/uninstall smoke test |
 
-## Information and interaction standard
+## Accuracy and limitations
 
-Every feature should explain its purpose, what information it reads or changes, where its data comes from, what permissions or dependencies it needs, what each available action does, and any risks or limitations. Show source, timestamp, units, and unavailable states wherever relevant. Never fabricate sensor values, security verdicts, scan results, or completion status.
+Hardware sensor coverage varies by motherboard, CPU/GPU model, firmware, drivers, and permissions. Sensor values that Windows or the hardware provider does not expose must remain unavailable; never substitute estimates or fabricated zero readings.
 
-Planned features are not advertised as working functionality.
+Network throughput is calculated from adapter byte counters, not from an external speed-test server. ICMP ping can be blocked. DNS checks are periodic. Device inventories are refreshed less often than the live telemetry loop.
+
+The analysis engine provides diagnostic hints, not a guarantee of root cause. Possible CPU/GPU limitation indicators are workload-dependent and must be presented as possibilities.
+
+NixON is read-only: it does not overclock, undervolt, change fan curves, modify network settings, or record microphone audio.
