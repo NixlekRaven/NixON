@@ -11,7 +11,7 @@ NixON is distributed under the MIT License. Direct NuGet dependencies used by th
 | LibreHardwareMonitorLib | 0.9.6 | Mozilla Public License 2.0 (MPL-2.0) |
 | NAudio | 2.2.1 | MIT |
 | CommunityToolkit.Mvvm | 8.4.0 | MIT |
-| System.Management | 10.0.0 | MIT |
+| System.Management | 10.0.2 | MIT |
 | Serilog | 4.3.0 | Apache-2.0 |
 | Serilog.Sinks.File | 6.0.0 | Apache-2.0 |
 

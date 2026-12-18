@@ -1,5 +1,5 @@
 ; NixON installer definition — compile with Inno Setup 6.
-#define AppName "NixON PC Command Center"
+#define AppName "NixON PC Performance Monitor"
 #define AppVersion "0.1.0"
 #define AppPublisher "NixON"
 #define AppExeName "NixON.App.exe"
